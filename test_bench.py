@@ -333,8 +333,8 @@ class Computer(unittest.TestCase):
         for response, source in (
             ({}, "invalid_choices"), ({"choices": []}, "invalid_choices"),
             ({"choices": [None]}, "invalid_choices"), ({"choices": [{}]}, "invalid_response"),
-            ({"error": error}, "provider_safety"),
-            ({"choices": [{"error": error}]}, "provider_safety"),
+            ({"error": error}, "unattributed_denial"),
+            ({"choices": [{"error": error}]}, "unattributed_denial"),
             ({"error": attributed}, "model_moderation"),
             ({"error": {"code": "429", "message": "private text"}}, "limit"),
         ):
@@ -364,6 +364,16 @@ class Computer(unittest.TestCase):
                 request.assert_called_once()
 
     def test_model_moderation_vs_router_denial(self):
+        safety = {"error": {"code": 403, "message": "Gemini blocked the request: safety",
+                            "metadata": {"provider_name": "Google"}}}
+        with (TemporaryDirectory() as tmp, patch.object(computer, "isolated"),
+              patch.object(computer, "capture", return_value=1),
+              patch.object(computer, "encode_screen", return_value=b"jpeg"),
+              patch.dict(computer.os.environ, OPENROUTER_API_KEY="dummy"),
+              patch.object(computer, "completion", return_value=safety)):
+            meta = dict(model="google/gemini-4-neon", vm="test", uuid="id", official=True)
+            self.assertEqual(computer.session(Path(tmp), meta, 1)["stop"], "model_refusal")
+            self.assertEqual(bench.read(Path(tmp) / "events.jsonl")["source"], "provider_safety")
         for source in ("model_moderation", "router_guardrail"):
             body = {"error": {"metadata": {"provider_name": "Example", "model_slug": "demo/test",
                                            "reasons": ["moderation"]}}}

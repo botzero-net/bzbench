@@ -185,6 +185,7 @@ def error_diagnostic(payload, model, http=None, request_id=""):
             info.get("model_slug") == model and moderation):
         category = "model_moderation"
     elif (status == 403 and provider in ("Google", "Google AI Studio")
+          and model.startswith("google/gemini-") and info.get("model_slug") in (None, model)
           and detail.get("message") == "Gemini blocked the request: safety"):
         category = "provider_safety"
     elif status == 403:
@@ -280,7 +281,9 @@ def session(run, meta, limit, *, request=None):
                 with error:
                     diagnostic = http_diagnostic(error, meta["model"])
             if diagnostic:
-                denied = diagnostic["source"] == "model_moderation"
+                denied = diagnostic["source"] == "model_moderation" or (
+                    diagnostic["source"] == "provider_safety" and request is completion
+                    and (route is None or route == diagnostic["provider"]))
                 outcome = "http_error" if diagnostic.get("http") else "response_error"
                 event.update(diagnostic, time=time.time(), outcome="model_refusal" if denied else outcome)
                 print(json.dumps(event), file=log, flush=True)
