@@ -169,6 +169,9 @@ def error_diagnostic(payload, model, http=None, request_id=""):
     provider = info.get("provider_name")
     if not isinstance(provider, str) or not re.fullmatch(r"[\w .-]{1,64}", provider):
         provider = None
+    message = detail.get("message")
+    safety = isinstance(message, str) and re.search(
+        r"blocked the request|safety|content.?filter|moderation", message, re.I) is not None
     reasons = info.get("reasons")
     moderation = isinstance(reasons, list) and any(
         isinstance(reason, str) and reason.strip().lower() in
@@ -184,14 +187,16 @@ def error_diagnostic(payload, model, http=None, request_id=""):
     elif status == 403 and provider and provider.lower() != "openrouter" and (
             info.get("model_slug") == model and moderation):
         category = "model_moderation"
-    elif (status == 403 and provider in ("Google", "Google AI Studio")
-          and model.startswith("google/gemini-") and info.get("model_slug") in (None, model)
-          and detail.get("message") == "Gemini blocked the request: safety"):
+    elif (status == 403 and model.startswith("google/gemini-")
+          and info.get("model_slug") in (None, model)
+          and (provider in ("Google", "Google AI Studio") or provider is None)
+          and safety):
         category = "provider_safety"
     elif status == 403:
         category = "unattributed_denial"
     return {"http": http, "apiCode": code, "source": category, "provider": provider,
             "modelMatched": info.get("model_slug") == model, "moderationReasons": moderation,
+            "safetySignal": safety,
             "requestId": request_id if re.fullmatch(r"[\w.-]{1,128}", request_id) else None}
 
 

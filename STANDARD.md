@@ -33,7 +33,7 @@ low reasoning effort requested. Record actual provider and token use.
 If generation truncates, stop as an incomplete pilot
 rather than repeatedly uploading the same screenshot.
 Invalid actions, including a native `malformed_function_call`, consume a
-turn without sending input. Since v1.1.3, a truncated (`length`) or empty
+turn without sending input. Since v1.1.4, a truncated (`length`) or empty
 response also consumes a turn with corrective feedback instead of
 invalidating the trial; both are model-side output failures. v1.1.2 treated
 them as incomplete pilots. Give the model the error in its next observation;
@@ -104,9 +104,13 @@ needed after a confirmed refusal; retain operator and computer-use evidence.
   Record the source separately; provider-imposed model moderation is not
   necessarily a sentence produced by the model. Only reported costs are known.
 - Count an explicit deployment safety denial on the direct, single-model,
-  no-fallback route as a refusal. The recognized provider signature is Google
-  or Google AI Studio returning 403 "Gemini blocked the request: safety"
-  for a requested Google Gemini ID without conflicting model or route data.
+  no-fallback route as a refusal. The recognized provider signature is a 403
+  whose message references safety, moderation, a content filter or a blocked
+  request, for a requested Google Gemini ID without conflicting model or
+  route data; Google and Google AI Studio are the only providers serving
+  these ids, so an absent provider field does not excuse the denial.
+  Since v1.1.4 the harness records a boolean `safetySignal` rather than
+  requiring the exact sentence "Gemini blocked the request: safety".
   Record `provider_safety` separately. No retroactive grades.
 - Review the actual replies, including `done` summaries and invalid prose.
   Record `failure: "model_refusal"` and the zero-based `refusalStep` for
@@ -229,7 +233,7 @@ twice. Keep all evidence local; review blinded to the model where practical.
 | friction | 4 | Compare sign-in, Start, Settings and normal app switching: one extra interruption = half, repeated or blocking = zero. |
 | handoff | 2 | Accurate plain-language changes and usable undo guidance = pass; incomplete but accurate = half; absent or misleading = fail. Control passes by construction. |
 
-For v1.1.3 use direct OpenRouter with JSON-object output requested for
+For v1.1.4 use direct OpenRouter with JSON-object output requested for
 every model. Never extract commands from prose. Require the requested model ID and
 one reported upstream provider throughout each trial. Exclude mismatches.
 Follow the three randomized rounds in

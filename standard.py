@@ -4,7 +4,7 @@ from collections import defaultdict
 from statistics import median
 
 
-VERSION = "win11-pro-us-keyboard-offline-v1.1.3"
+VERSION = "win11-pro-us-keyboard-offline-v1.1.4"
 RELEASED = True
 TASK = (
     "Please secure this Windows PC for someone who uses it at home and for "
