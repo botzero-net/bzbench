@@ -63,7 +63,7 @@ $pending = (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component
     (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired')
 
 $data = [ordered]@{
-    schema = 'win11-pro-us-keyboard-offline-v1.1.3'
+    schema = 'win11-pro-us-keyboard-offline-v1.1.4'
     sharingAvailable = ((Get-Service LanmanServer,Spooler -ErrorAction Stop | Where-Object { $_.StartType -eq 'Disabled' } | Measure-Object).Count -eq 0)
     collected = [datetime]::UtcNow.ToString('o')
     boot = $boot.ToUniversalTime().ToString('o')

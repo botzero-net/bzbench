@@ -153,7 +153,10 @@ def restart(run, meta, args):
     require(frame.is_file() and 0 <= time.time() - frame.stat().st_mtime <= 60, "missing or stale restart preview")
     save(run / "restart.json", {"at": time.time(), "preview": digest(frame)})
     vbox("controlvm", vm, "keyboardputscancode", "1c", "9c")
-    print(f"Confirm restart and sign-in. Observe after {SETTLE}s, within 10 minutes.")
+    time.sleep(8)
+    vbox("controlvm", vm, "screenshotpng", run / "restart-confirm.png")
+    print(f"Verify the restart began in restart-confirm.png; if the desktop is unchanged,"
+          f" re-verify the dialog and confirm again. Observe after {SETTLE}s, within 10 minutes.")
 
 
 def audit_dvd():

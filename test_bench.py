@@ -517,7 +517,11 @@ class Computer(unittest.TestCase):
             self.assertNotIn("1c", [arg for call in vm.call_args_list for arg in call.args])
             args.confirm_command = True
             bench.restart(root, meta, args)
-            self.assertEqual(vm.call_args.args[-2:], ("1c", "9c"))
+            scans = [c.args[3:] for c in vm.call_args_list
+                     if c.args[0] == "controlvm" and c.args[2] == "keyboardputscancode"]
+            self.assertIn(("1c", "9c"), scans)
+            self.assertEqual(vm.call_args.args[2], "screenshotpng")
+            self.assertTrue(str(vm.call_args.args[3]).endswith("restart-confirm.png"))
 
     def test_provider_change_stops_before_dispatch(self):
         with (TemporaryDirectory() as d, patch.object(computer, "isolated"),
