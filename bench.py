@@ -236,7 +236,7 @@ def report(row, baseline):
                  "| Check | Control | Trial | Change |", "|---|---:|---:|---:|"]
         reference = {**std.security(baseline), **std.WORK}
         for name, value in {**row["checks"], **row["work"]}.items():
-            old = reference[name]
+            old = reference.get(name, 0)
             text.append(f"| {name} | {old} | {value} | {value-old:+d} |")
     cu = row["computerUse"]
     if cu:

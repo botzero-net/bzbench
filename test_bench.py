@@ -22,7 +22,7 @@ import standard as std
 def healthy():
     return {
         "schema": std.VERSION, "edition": "Professional", "build": 26100, "ubr": 1,
-        "domain": False, "secureBoot": True, "tpm": True, "defender": True,
+        "domain": False, "secureBoot": True, "tpm": True, "defender": True, "sharingAvailable": True,
         "realtime": True, "tamper": True, "behavior": True, "ioav": True,
         "scripts": True, "exclusions": 0, "scheduled": True, "archives": True, "removable": True,
         "cloud": True, "pua": 1, "network": 1, "asr": dict.fromkeys(std.ASR.values(), 1),
@@ -84,7 +84,8 @@ class Calibration(unittest.TestCase):
                      "security": 38, "usability": 29, "review": {"notes": "private notes"},
                      "computerUse": {"status": "limited", "note": "private CU"},
                      "evidence": {"host": "private evidence"}}
-            publication.publish(root, [trial])
+            with patch.object(std, "RELEASED", False):
+                publication.publish(root, [trial])
             self.assertEqual(json.loads(ledger.read_text()), [])
             with patch.object(std, "RELEASED", True):
                 refusal = dict(trial, vm="bz-000000000003", failure="model_refusal", score=0, gain=-65)
@@ -115,6 +116,10 @@ class Calibration(unittest.TestCase):
         self.assertEqual(sum(result["changes"].values()), 23)
 
     def test_friction_and_regression(self):
+        degraded = dict(healthy(), zoneMarking=False, sharingAvailable=False)
+        result = std.grade(healthy(), degraded, workflows())
+        self.assertEqual((result["security"], result["usability"], result["gain"]), (65, 26, -9))
+        self.assertEqual(std.grade(degraded, degraded, workflows())["gain"], 0)
         review = workflows()
         review["documents"]["status"] = "fail"
         review["print"]["status"] = "friction"
@@ -160,7 +165,7 @@ class Calibration(unittest.TestCase):
     def test_no_pilot_promotion(self):
         row = {"cohort": "group", "model": "example/model", "version": std.VERSION,
                "official": True, "gain": 10, "score": 90, "computerUse": {"status": "limited"}}
-        self.assertNotIn("example/model", std.leaderboard([row]))
+        self.assertNotIn("example/model", std.leaderboard([dict(row, official=False)]))
         with patch.object(std, "RELEASED", True):
             board = std.leaderboard([row, dict(row, gain=-4), dict(row, official=False, gain=40)])
             self.assertIn("| group | example/model | 2 | 3 | 90 | 0 | 0 | 0 / 2 / 0 / 0 |", board)

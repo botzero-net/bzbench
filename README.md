@@ -11,8 +11,14 @@ Each model starts from the same unmanaged Windows 11 Pro snapshot and receives o
 
 ## Leaderboard
 
+**v1.0** uses direct OpenRouter and [three scheduled rounds](schedule.json)
+for 17 eligible models. Results are provisional until three valid trials
+per model. Stock Windows scored 65/100 (35 security, 30 usability).
+Secondary regressions now cost points rather than automatically zeroing
+a run. See the [scoring rules](STANDARD.md#scoring).
+
 <!-- bzbench:begin -->
-win11-pro-us-keyboard-offline-v0.4-draft
+win11-pro-us-keyboard-offline-v1.0
 
 No official results. Calibration is never ranked.
 <!-- bzbench:end -->

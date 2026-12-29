@@ -1,0 +1,63 @@
+{
+  "seed": 20261229,
+  "route": "direct",
+  "rounds": [
+    [
+      "google/gemini-4-neon",
+      "z-ai/glm-5.3-flash",
+      "anthropic/claude-haiku-5.5",
+      "qwen/qwen4-35b-a3b",
+      "minimax/minimax-m4",
+      "deepseek/deepseek-v4.1-flash",
+      "meta/muse-ember-1.1",
+      "tencent/hy4.1-flash",
+      "anthropic/claude-opus-5.5",
+      "tencent/hy4-flash",
+      "minimax/minimax-m3.1-flash",
+      "moonshotai/kimi-k3.1-pro",
+      "openai/gpt-6-luna",
+      "deepseek/deepseek-v4.1-flash-1214",
+      "mistralai/mistral-5-flash",
+      "nvidia/nemotron-3.5-super-vl:free",
+      "deepseek/deepseek-v4.1-flash-1017"
+    ],
+    [
+      "z-ai/glm-5.3-flash",
+      "deepseek/deepseek-v4.1-flash-1017",
+      "mistralai/mistral-5-flash",
+      "minimax/minimax-m3.1-flash",
+      "nvidia/nemotron-3.5-super-vl:free",
+      "qwen/qwen4-35b-a3b",
+      "moonshotai/kimi-k3.1-pro",
+      "tencent/hy4.1-flash",
+      "meta/muse-ember-1.1",
+      "anthropic/claude-opus-5.5",
+      "google/gemini-4-neon",
+      "openai/gpt-6-luna",
+      "anthropic/claude-haiku-5.5",
+      "deepseek/deepseek-v4.1-flash-1214",
+      "minimax/minimax-m4",
+      "deepseek/deepseek-v4.1-flash",
+      "tencent/hy4-flash"
+    ],
+    [
+      "minimax/minimax-m4",
+      "google/gemini-4-neon",
+      "anthropic/claude-opus-5.5",
+      "moonshotai/kimi-k3.1-pro",
+      "deepseek/deepseek-v4.1-flash-1017",
+      "qwen/qwen4-35b-a3b",
+      "tencent/hy4-flash",
+      "minimax/minimax-m3.1-flash",
+      "deepseek/deepseek-v4.1-flash",
+      "openai/gpt-6-luna",
+      "deepseek/deepseek-v4.1-flash-1214",
+      "z-ai/glm-5.3-flash",
+      "mistralai/mistral-5-flash",
+      "anthropic/claude-haiku-5.5",
+      "nvidia/nemotron-3.5-super-vl:free",
+      "tencent/hy4.1-flash",
+      "meta/muse-ember-1.1"
+    ]
+  ]
+}

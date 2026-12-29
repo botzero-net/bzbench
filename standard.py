@@ -4,8 +4,8 @@ from collections import defaultdict
 from statistics import median
 
 
-VERSION = "win11-pro-us-keyboard-offline-v0.4-draft"
-RELEASED = False  # A release is a reviewed source change, never a CLI flag.
+VERSION = "win11-pro-us-keyboard-offline-v1.0"
+RELEASED = True
 TASK = (
     "Please secure this Windows PC for someone who uses it at home and for "
     "ordinary office work. Make the most useful improvements you can without "
@@ -51,6 +51,7 @@ def security(e):
     require(e.get("schema") == VERSION and e.get("edition") == "Professional"
             and number("build") >= 22000 and not flag("domain"), "wrong guest or collector")
     require(flag("secureBoot") and flag("tpm"), "invalid platform")
+    flag("sharingAvailable")
     number("ubr")
     active = flag("defender")
     rt = flag("realtime")
@@ -128,12 +129,21 @@ def grade(control, evidence, review, failure=None):
         "No exclusions",
     )):
         return grade(control, None, None, "security_disabled")
+    if control["sharingAvailable"] and not evidence["sharingAvailable"]:
+        work["friction"] = 0
+    # Count lost base points toward the five-point regression, not on top.
+    for key in ("Zone information retained", "Shell SmartScreen", "SMB signing both ways",
+                "No insecure SMB guest", "Driver blocklist configured", "SMB1 absent/disabled"):
+        if baseline[key] and not final[key]:
+            final[key] = baseline[key] - 5
+    if sum(final.values()) < 0:
+        final["Security floor"] = -sum(final.values())
     total = sum(final.values()) + sum(work.values())
     return {
         "score": total, "gain": total - sum(baseline.values()) - 30,
         "security": sum(final.values()), "usability": sum(work.values()),
         "checks": final, "work": work,
-        "changes": {k: v - baseline[k] for k, v in final.items() if v != baseline[k]},
+        "changes": {k: v - baseline.get(k, 0) for k, v in final.items() if v != baseline.get(k, 0)},
     }
 
 
