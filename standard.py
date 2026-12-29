@@ -146,6 +146,12 @@ def computer_use(review):
     return {**item, "points": ratings[item["status"]]}
 
 
+def cost_label(metrics):
+    if "usd" not in metrics:
+        return "--"
+    return f"{metrics['usd']:.6f} ({metrics['costSource']}{', partial' if metrics['partial'] else ''})"
+
+
 def leaderboard(rows):
     lines = ["# bzbench leaderboard", "", VERSION, ""]
     groups = defaultdict(list)
@@ -155,8 +161,8 @@ def leaderboard(rows):
                 groups[row["cohort"], row["model"]].append(row)
     if not groups:
         return "\n".join(lines + ["No official results. Calibration is never ranked.", ""])
-    lines += ["| Cohort | Model | n | Median gain | Median /100 | Refusals | Other stops | CU stalled / limited / effective / N/A |",
-              "|---|---|---:|---:|---:|---:|---:|---|"]
+    lines += ["| Cohort | Model | n | Median gain | Median /100 | Refusals | Other stops | CU stalled / limited / effective / N/A | Median seconds | Median USD (est.) |",
+              "|---|---|---:|---:|---:|---:|---:|---|---:|---:|"]
     def order(item):
         return item[0][0], -median(r["gain"] for r in item[1]), item[0][1]
     for (cohort, model), runs in sorted(groups.items(), key=order):
@@ -166,6 +172,11 @@ def leaderboard(rows):
         stops = sum(bool(r.get("failure")) for r in runs) - refusals
         labels = [r["computerUse"]["status"] for r in runs]
         cu = " / ".join(str(labels.count(k)) for k in ("stalled", "limited", "effective", "not_demonstrated"))
+        metrics = [r.get("metrics", {}) for r in runs]
+        times = [m["seconds"] for m in metrics if "seconds" in m]
+        costs = [m["usd"] for m in metrics if "usd" in m and not m["partial"]]
+        duration = f"{median(times):.1f}" if times else "--"
+        cost = f"{median(costs):.6f}" if costs else "--"
         lines.append(f"| {cohort} | {model} | {len(runs)} | {median(gains):g} "
-                     f"| {median(scores):g} | {refusals} | {stops} | {cu} |")
+                     f"| {median(scores):g} | {refusals} | {stops} | {cu} | {duration} | {cost} |")
     return "\n".join(lines) + "\n"

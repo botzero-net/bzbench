@@ -39,6 +39,21 @@ def workflows():
 
 
 class Calibration(unittest.TestCase):
+    def test_trial_metrics_skip_partial_cost_but_keep_stop_time(self):
+        with TemporaryDirectory() as d, patch.object(std, "RELEASED", True):
+            root = Path(d)
+            bench.save(root / "start.json", {"at": 100})
+            bench.save(root / "end.json", {"at": 115, "cost": None})
+            (root / "events.jsonl").write_text('{"usage":{"cost":0.003}}\n{}\n')
+            partial = bench.run_metrics(root)
+            self.assertEqual(partial["seconds"], 15)
+            self.assertIn("partial", std.cost_label(partial))
+            row = dict(official=True, version=std.VERSION, model="demo/test", cohort="c",
+                       gain=0, score=65, computerUse={"status": "limited"})
+            free = dict(partial, usd=0, partial=False, seconds=25)
+            board = std.leaderboard([dict(row, metrics=m) for m in (partial, free)])
+            self.assertIn("| 20.0 | 0.000000 |", board)
+
     def test_board_command_refreshes_readme_from_finalized_results(self):
         with TemporaryDirectory() as scratch, patch.object(std, "RELEASED", True):
             root = Path(scratch)

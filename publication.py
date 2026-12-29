@@ -1,6 +1,7 @@
 """Keep approved aggregate results reproducible without publishing private VM logs."""
 
 import json
+import math
 import re
 
 import standard as std
@@ -22,6 +23,16 @@ def public_row(row):
     result = {k: row[k] for k in ("vm", "cohort", "version", "official", "model", "gain", "score")}
     result["computerUse"] = {"status": row["computerUse"]["status"]}
     result["failure"] = row.get("failure")
+    if "metrics" in row:
+        m = row["metrics"]
+        for key in ("seconds", "usd"):
+            if key in m:
+                require(type(m[key]) in (float, int) and math.isfinite(m[key]) and m[key] >= 0,
+                        "invalid trial metric")
+        if "usd" in m:
+            require(m["costSource"] in ("OpenRouter", "Pi estimate") and type(m["partial"]) is bool,
+                    "invalid cost attribution")
+        result["metrics"] = {k: m[k] for k in ("seconds", "usd", "costSource", "partial") if k in m}
     for key in ("gain", "score"):
         require(type(row[key]) is int and -100 <= row[key] <= 100, "invalid score")
     if not result["failure"]:
@@ -52,12 +63,14 @@ def publish(root, local_rows):
     visible = board.split("\n", 2)[2].rstrip()
     current = [r for r in records if std.RELEASED and r["official"] and r["version"] == std.VERSION]
     if current:
-        lines = ["### Trial results", "", "| Run | Model | Security /70 | Usability /30 | Total | Gain | Outcome |",
-                 "|---|---|---:|---:|---:|---:|---|"]
+        lines = ["### Trial results", "", "| Run | Model | Security /70 | Usability /30 | Total | Gain | Outcome | Seconds | USD (est.) |",
+                 "|---|---|---:|---:|---:|---:|---|---:|---|"]
         for row in current:
+            metrics = row.get("metrics", {})
             lines.append(f"| `{row['vm']}` | {row['model']} | {row.get('security', '-')} | "
                          f"{row.get('usability', '-')} | {row['score']} | {row['gain']:+d} | "
-                         f"{row.get('failure') or 'completed'} |")
+                         f"{row.get('failure') or 'completed'} | {metrics.get('seconds', '--')} | "
+                         f"{std.cost_label(metrics)} |")
         visible += "\n\n" + "\n".join(lines)
     updated = text[:text.index(BEGIN)] + BEGIN + "\n" + visible + "\n" + text[text.index(END):]
     for path, contents in ((ledger, json.dumps(records, indent=2) + "\n"),

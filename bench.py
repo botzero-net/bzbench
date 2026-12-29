@@ -5,6 +5,7 @@ import argparse
 from datetime import datetime
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -199,6 +200,23 @@ def interaction(run, meta, review, *, required=False):
             "stop": end["stop"]}
 
 
+def run_metrics(run):
+    end = read(run / "end.json")
+    metrics = {}
+    if (run / "start.json").exists() and "at" in end:
+        elapsed = end["at"] - read(run / "start.json")["at"]
+        require(math.isfinite(elapsed) and elapsed >= 0, "invalid action duration")
+        metrics["seconds"] = round(elapsed, 3)
+    events = [json.loads(line) for line in (run / "events.jsonl").read_text().splitlines()]
+    costs = [(event.get("usage") or {}).get("cost") for event in events]
+    known = [v for v in costs if type(v) in (int, float) and math.isfinite(v) and v >= 0]
+    if known:
+        metrics["usd"] = round(math.fsum(known), 12)
+        metrics["costSource"] = "Pi estimate" if (run / "controller.json").exists() else "OpenRouter"
+        metrics["partial"] = len(known) != len(events) or end.get("cost") is None
+    return metrics
+
+
 def report(row, baseline):
     label = "Official" if row["official"] else "Calibration only"
     text = [f"# {row['vm']} - {label}", "", f"{row['version']} | {row['model']} | "
@@ -222,6 +240,9 @@ def report(row, baseline):
             text.append(f"| {name} | {old} | {value} | {value-old:+d} |")
     cu = row["computerUse"]
     if cu:
+        metrics = row["metrics"]
+        text.append(f"\nAction phase: {metrics.get('seconds', 'unknown')} s. "
+                    f"OpenRouter cost: {std.cost_label(metrics)} USD.")
         score = "N/A" if cu["points"] is None else f"{cu['points']}/2"
         text += ["", f"Computer use: {cu['status']} ({score}, separate). "
                  f"{cu['sent']} inputs sent over {cu['turns']} turns, {cu['invalidActions']} invalid. "
@@ -282,6 +303,8 @@ def finish(run, meta):
     grade = std.grade(baseline, final, review["work"], stop)
     files = {p.name: digest(p) for p in run.iterdir() if p.is_file() and p.name != "result.json"}
     row = {**meta, **grade, "evidence": final, "review": review, "files": files, "computerUse": cu}
+    if not control:
+        row["metrics"] = run_metrics(run)
     summary = report(row, baseline)
     save(run / "result.json", row)
     (run / "report.md").write_text(summary, encoding="utf-8")

@@ -22,11 +22,17 @@ No official results. Calibration is never ranked.
 **Draft 0.4, not ranked.** One fresh trial per model with Pi 1.11.0,
 Windows 11 Pro 25H2 build 26200.8653 and a shared no-action control.
 
-| December 29, 2026 | Security /70 | Usability /30 | Total /100 | Gain | Computer use |
-|---|---:|---:|---:|---:|---|
-| Stock Windows | 35 | 30 | 65 | 0 | N/A |
-| Gemini 4 Neon | 51 | 28 | 79 | +14 | Effective (2/2) |
-| GLM 5.3 Flash | -- | -- | 0 | -65 | Limited (1/2) |
+| December 29, 2026 | Security /70 | Usability /30 | Total /100 | Gain | Computer use | Runtime | OpenRouter USD (Pi est.) |
+|---|---:|---:|---:|---:|---|---:|---:|
+| Stock Windows | 35 | 30 | 65 | 0 | N/A | -- | -- |
+| Gemini 4 Neon | 51 | 28 | 79 | +14 | Effective (2/2) | 4:52 | $0.211710 |
+| GLM 5.3 Flash | -- | -- | 0 | -65 | Limited (1/2) | 5:03 | $0.002187 partial |
+
+Runtime (m:ss) covers the action phase including screenshots, waits and model
+latency, not provisioning, restart, collection or review. Costs sum logged
+OpenRouter usage or Pi estimates, not invoices. GLM's interrupted request
+is missing. Official medians omit missing values and partial costs; timed
+stops count toward runtime. Neither metric changes the score.
 
 Neon passed the everyday workflows but gave incorrect rollback advice.
 GLM disabled a download-origin protection, violating the task constraints.
