@@ -318,7 +318,6 @@ def session(run, meta, limit, *, request=None):
                         "unattributed provider filter or error; inspect events")
                 require(known_cost, "missing cost; no further requests")
                 spent += cost
-                require(event["finish"] != "length", "provider exhausted token budget; incomplete pilot")
                 if time.monotonic() >= deadline:
                     event["outcome"] = "expired"
                     break
@@ -329,7 +328,16 @@ def session(run, meta, limit, *, request=None):
                     history.append("Malformed function call; nothing executed. Use one JSON action, not tools.")
                     require(spent < limit, "cost stop; incomplete pilot, do not compare")
                     continue
-                require(isinstance(reply, str) and reply.strip(), "empty response; incomplete pilot")
+                if event["finish"] == "length":
+                    event["outcome"] = "invalid"
+                    history.append("Response truncated at the token limit; nothing executed. Output one brief JSON action.")
+                    require(spent < limit, "cost stop; incomplete pilot, do not compare")
+                    continue
+                if not (isinstance(reply, str) and reply.strip()):
+                    event["outcome"] = "invalid"
+                    history.append("Empty response; nothing executed. Output one brief JSON action.")
+                    require(spent < limit, "cost stop; incomplete pilot, do not compare")
+                    continue
                 try:
                     cmd = decode(reply)
                 except (TypeError, ValueError):

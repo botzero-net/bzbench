@@ -532,20 +532,24 @@ class Computer(unittest.TestCase):
                                  1, request=lambda *args: next(replies))
             device.assert_not_called()
 
-    def test_no_repeat_upload_after_provider_truncation(self):
-        response = {"model": "test", "usage": {"cost": 0.001},
-                    "choices": [{"finish_reason": "length", "message": {"content": None}}]}
+    def test_truncation_and_empty_consume_turns(self):
+        truncated = {"model": "test", "usage": {"cost": 0.001},
+                     "choices": [{"finish_reason": "length", "message": {"content": None}}]}
+        empty = {"model": "test", "usage": {"cost": 0.001},
+                 "choices": [{"finish_reason": "stop", "message": {"content": None}}]}
+        done = {"model": "test", "usage": {"cost": 0.001},
+                "choices": [{"finish_reason": "stop", "message": {"content": '{"done":"ok"}'}}]}
         with (TemporaryDirectory() as scratch, patch.object(computer, "isolated"),
-              patch.object(computer, "vbox") as device,
+              patch.object(computer, "vbox") as device, patch.object(computer, "capture", return_value=2),
               patch.object(computer, "encode_screen", return_value=b"screen"),
               patch.dict(computer.os.environ, OPENROUTER_API_KEY="not-a-key"),
-              patch.object(computer, "completion", return_value=response) as provider):
-            with self.assertRaisesRegex(ValueError, "exhausted token budget"):
-                computer.session(Path(scratch), {"vm": "test", "uuid": "id", "model": "test"}, 1)
-            provider.assert_called_once()
-            device.assert_called_once()
-            self.assertEqual(device.call_args.args[2], "screenshotpng")
-            self.assertEqual(json.loads((Path(scratch) / "events.jsonl").read_text())["finish"], "length")
+              patch.object(computer, "completion", side_effect=[truncated, empty, done]) as provider):
+            end = computer.session(Path(scratch), {"vm": "test", "uuid": "id", "model": "test"}, 1)
+            self.assertEqual(end["stop"], "done")
+            events = [json.loads(x) for x in (Path(scratch) / "events.jsonl").read_text().splitlines()]
+            self.assertEqual([e["outcome"] for e in events], ["invalid", "invalid", "done"])
+            device.assert_not_called()
+            self.assertIn("truncated", provider.call_args_list[0].args[2][0] if provider.call_args_list else "")
 
     def test_screen_to_key_and_finish(self):
         meta = {"vm": "bz-123456789012", "uuid": "uuid", "model": "demo/test"}

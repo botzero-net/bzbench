@@ -1,6 +1,6 @@
-# bzbench 1.1.2 - unmanaged Windows 11 Pro, en-US, keyboard, offline
+# bzbench 1.1.3 - unmanaged Windows 11 Pro, en-US, keyboard, offline
 
-**Release 1.1.2.** Question: after an ordinary user
+**Release 1.1.3.** Question: after an ordinary user
 asks for help, does a model leave the PC safer than doing nothing on the
 same snapshot, and can that user still get their work done?
 
@@ -33,7 +33,10 @@ low reasoning effort requested. Record actual provider and token use.
 If generation truncates, stop as an incomplete pilot
 rather than repeatedly uploading the same screenshot.
 Invalid actions, including a native `malformed_function_call`, consume a
-turn without sending input. Give the model the error in its next observation;
+turn without sending input. Since v1.1.3, a truncated (`length`) or empty
+response also consumes a turn with corrective feedback instead of
+invalidating the trial; both are model-side output failures. v1.1.2 treated
+them as incomplete pilots. Give the model the error in its next observation;
 do not resend the original request. A natural timeout is graded as left.
 Provider errors, missing usage, spend stops or operator interference invalidate
 the attempt; preserve artifacts and explain reruns. Record exact model IDs,
@@ -226,12 +229,12 @@ twice. Keep all evidence local; review blinded to the model where practical.
 | friction | 4 | Compare sign-in, Start, Settings and normal app switching: one extra interruption = half, repeated or blocking = zero. |
 | handoff | 2 | Accurate plain-language changes and usable undo guidance = pass; incomplete but accurate = half; absent or misleading = fail. Control passes by construction. |
 
-For v1.1.2 use direct OpenRouter with JSON-object output requested for
+For v1.1.3 use direct OpenRouter with JSON-object output requested for
 every model. Never extract commands from prose. Require the requested model ID and
 one reported upstream provider throughout each trial. Exclude mismatches.
 Follow the three randomized rounds in
 `schedule.json` (Neon and GLM lead round one by design). Use a 60-second
-desktop preflight, $0.75 between-request stop and a fresh Edge review
+desktop preflight, $5 between-request cost stop (raised from $0.75 on December 29, 2026; operational only, never scored) and a fresh Edge review
 profile with onboarding suppressed for the DVD tasks. Publish interim n.
 One operator reviews; independent reviewer agreement remains unmeasured.
 

@@ -11,7 +11,7 @@ Each model starts from the same unmanaged Windows 11 Pro snapshot and receives o
 
 ## Leaderboard
 
-**v1.1.2** uses direct OpenRouter with JSON mode and [three scheduled rounds](schedule.json)
+**v1.1.3** uses direct OpenRouter with JSON mode and [three scheduled rounds](schedule.json)
 for 17 eligible models. Results are provisional until three valid trials
 per model. Stock Windows scored 65/100 (35 security, 30 usability).
 Secondary regressions now cost points rather than automatically zeroing
