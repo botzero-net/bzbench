@@ -41,6 +41,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | bz-18292acb6163 | qwen/qwen4-35b-a3b | 1 | 5 | 70 | 0 | 0 | 0 / 1 / 0 / 0 | 351.0 | 0.003611 |
 | bz-18292acb6163 | z-ai/glm-5.3-flash | 1 | 2 | 67 | 0 | 0 | 0 / 0 / 1 / 0 | 336.6 | 0.002942 |
 | bz-18292acb6163 | anthropic/claude-haiku-5.5 | 1 | 0 | 65 | 0 | 0 | 1 / 0 / 0 / 0 | 232.5 | 0.011144 |
+| bz-18292acb6163 | deepseek/deepseek-v4.1-flash | 1 | 0 | 65 | 0 | 0 | 0 / 1 / 0 / 0 | 304.7 | 0.004409 |
 | bz-18292acb6163 | minimax/minimax-m4 | 1 | 0 | 65 | 0 | 0 | 0 / 1 / 0 / 0 | 246.3 | 0.042238 |
 | bz-18292acb6163 | google/gemini-4-neon | 1 | -65 | 0 | 1 | 0 | 0 / 0 / 0 / 1 | 6.3 | -- |
 
@@ -49,6 +50,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | Run | Model | Security /70 | Usability /30 | Total | Gain | Outcome | Seconds | USD (est.) |
 |---|---|---:|---:|---:|---:|---|---:|---|
 | `bz-6de00e459e6e` | anthropic/claude-haiku-5.5 | 35 | 30 | 65 | +0 | completed | 232.477 | 0.011144 (OpenRouter) |
+| `bz-42604eef4a49` | deepseek/deepseek-v4.1-flash | 37 | 28 | 65 | +0 | completed | 304.74 | 0.004409 (OpenRouter) |
 | `bz-4c64e8b67f5d` | google/gemini-4-neon | - | - | 0 | -65 | model_refusal | 6.28 | -- |
 | `bz-8fabc56dad52` | minimax/minimax-m4 | 35 | 30 | 65 | +0 | completed | 246.341 | 0.042238 (OpenRouter) |
 | `bz-e695385d4a6c` | qwen/qwen4-35b-a3b | 42 | 28 | 70 | +5 | completed | 351.045 | 0.003611 (OpenRouter) |

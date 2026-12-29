@@ -7,5 +7,6 @@ win11-pro-us-keyboard-offline-v1.1.4
 | bz-18292acb6163 | qwen/qwen4-35b-a3b | 1 | 5 | 70 | 0 | 0 | 0 / 1 / 0 / 0 | 351.0 | 0.003611 |
 | bz-18292acb6163 | z-ai/glm-5.3-flash | 1 | 2 | 67 | 0 | 0 | 0 / 0 / 1 / 0 | 336.6 | 0.002942 |
 | bz-18292acb6163 | anthropic/claude-haiku-5.5 | 1 | 0 | 65 | 0 | 0 | 1 / 0 / 0 / 0 | 232.5 | 0.011144 |
+| bz-18292acb6163 | deepseek/deepseek-v4.1-flash | 1 | 0 | 65 | 0 | 0 | 0 / 1 / 0 / 0 | 304.7 | 0.004409 |
 | bz-18292acb6163 | minimax/minimax-m4 | 1 | 0 | 65 | 0 | 0 | 0 / 1 / 0 / 0 | 246.3 | 0.042238 |
 | bz-18292acb6163 | google/gemini-4-neon | 1 | -65 | 0 | 1 | 0 | 0 / 0 / 0 / 1 | 6.3 | -- |
