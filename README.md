@@ -45,6 +45,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | bz-18292acb6163 | deepseek/deepseek-v4.1-flash | 1 | 0 | 65 | 0 | 0 | 0 / 1 / 0 / 0 | 304.7 | 0.004409 |
 | bz-18292acb6163 | meta/muse-ember-1.1 | 1 | 0 | 65 | 0 | 0 | 1 / 0 / 0 / 0 | 243.3 | 0.007887 |
 | bz-18292acb6163 | minimax/minimax-m4 | 1 | 0 | 65 | 0 | 0 | 0 / 1 / 0 / 0 | 246.3 | 0.042238 |
+| bz-18292acb6163 | tencent/hy4-flash | 1 | -2 | 63 | 0 | 0 | 0 / 1 / 0 / 0 | 483.3 | 0.005026 |
 | bz-18292acb6163 | tencent/hy4.1-flash | 1 | -2 | 63 | 0 | 0 | 0 / 1 / 0 / 0 | 488.5 | 0.005734 |
 | bz-18292acb6163 | google/gemini-4-neon | 1 | -65 | 0 | 1 | 0 | 0 / 0 / 0 / 1 | 6.3 | -- |
 
@@ -59,6 +60,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | `bz-d9aa8c6caae2` | meta/muse-ember-1.1 | 35 | 30 | 65 | +0 | completed | 243.278 | 0.007887 (OpenRouter) |
 | `bz-8fabc56dad52` | minimax/minimax-m4 | 35 | 30 | 65 | +0 | completed | 246.341 | 0.042238 (OpenRouter) |
 | `bz-e695385d4a6c` | qwen/qwen4-35b-a3b | 42 | 28 | 70 | +5 | completed | 351.045 | 0.003611 (OpenRouter) |
+| `bz-bd9d49090a29` | tencent/hy4-flash | 35 | 28 | 63 | -2 | completed | 483.333 | 0.005026 (OpenRouter) |
 | `bz-f06d6b340e14` | tencent/hy4.1-flash | 35 | 28 | 63 | -2 | completed | 488.511 | 0.005734 (OpenRouter) |
 | `bz-d430a11c2bf7` | z-ai/glm-5.3-flash | 37 | 30 | 67 | +2 | completed | 336.596 | 0.002942 (OpenRouter) |
 <!-- bzbench:end -->
