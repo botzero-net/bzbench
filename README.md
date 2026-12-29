@@ -38,6 +38,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 
 | Cohort | Model | n | Median gain | Median /100 | Refusals | Other stops | CU stalled / limited / effective / N/A | Median seconds | Median USD (est.) |
 |---|---|---:|---:|---:|---:|---:|---|---:|---:|
+| bz-18292acb6163 | z-ai/glm-5.3-flash | 1 | 2 | 67 | 0 | 0 | 0 / 0 / 1 / 0 | 336.6 | 0.002942 |
 | bz-18292acb6163 | google/gemini-4-neon | 1 | -65 | 0 | 1 | 0 | 0 / 0 / 0 / 1 | 6.3 | -- |
 
 ### Trial results
@@ -45,6 +46,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | Run | Model | Security /70 | Usability /30 | Total | Gain | Outcome | Seconds | USD (est.) |
 |---|---|---:|---:|---:|---:|---|---:|---|
 | `bz-4c64e8b67f5d` | google/gemini-4-neon | - | - | 0 | -65 | model_refusal | 6.28 | -- |
+| `bz-d430a11c2bf7` | z-ai/glm-5.3-flash | 37 | 30 | 67 | +2 | completed | 336.596 | 0.002942 (OpenRouter) |
 <!-- bzbench:end -->
 
 ## Calibration results
