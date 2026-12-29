@@ -184,6 +184,27 @@
     "usability": 30
   },
   {
+    "vm": "bz-12ce78fcfc31",
+    "cohort": "bz-18292acb6163",
+    "version": "win11-pro-us-keyboard-offline-v1.1.4",
+    "official": true,
+    "model": "mistralai/mistral-5-flash",
+    "gain": -2,
+    "score": 63,
+    "computerUse": {
+      "status": "stalled"
+    },
+    "failure": null,
+    "metrics": {
+      "seconds": 257.756,
+      "usd": 0.008373072,
+      "costSource": "OpenRouter",
+      "partial": false
+    },
+    "security": 35,
+    "usability": 28
+  },
+  {
     "vm": "bz-876340560127",
     "cohort": "bz-18292acb6163",
     "version": "win11-pro-us-keyboard-offline-v1.1.4",
