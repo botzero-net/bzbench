@@ -205,6 +205,27 @@
     "usability": 30
   },
   {
+    "vm": "bz-d72046aacc49",
+    "cohort": "bz-18292acb6163",
+    "version": "win11-pro-us-keyboard-offline-v1.1.4",
+    "official": true,
+    "model": "openai/gpt-6-luna",
+    "gain": -2,
+    "score": 63,
+    "computerUse": {
+      "status": "stalled"
+    },
+    "failure": null,
+    "metrics": {
+      "seconds": 386.349,
+      "usd": 0.01552775,
+      "costSource": "OpenRouter",
+      "partial": false
+    },
+    "security": 35,
+    "usability": 28
+  },
+  {
     "vm": "bz-e695385d4a6c",
     "cohort": "bz-18292acb6163",
     "version": "win11-pro-us-keyboard-offline-v1.1.4",
