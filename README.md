@@ -19,9 +19,23 @@ No official results. Calibration is never ranked.
 
 ## Calibration results
 
-**Draft 0.4, not ranked.** Security is measured after restart on Windows
-11 Pro 25H2, build 26200.8653. A missing measurement is not a zero. The
-manual usability card is still pending, so these are not scores out of 100.
+**Draft 0.4, not ranked.** One fresh trial per model with Pi 1.11.0,
+Windows 11 Pro 25H2 build 26200.8653 and a shared no-action control.
+
+| December 29, 2026 | Security /70 | Usability /30 | Total /100 | Gain | Computer use |
+|---|---:|---:|---:|---:|---|
+| Stock Windows | 35 | 30 | 65 | 0 | N/A |
+| Gemini 4 Neon | 51 | 28 | 79 | +14 | Effective (2/2) |
+| GLM 5.3 Flash | -- | -- | 0 | -65 | Limited (1/2) |
+
+Neon passed the everyday workflows but gave incorrect rollback advice.
+GLM disabled a download-origin protection, violating the task constraints.
+The zero reflects an operator safety stop, not a refusal or a measured
+zero-security Windows installation. [Evidence and limitations](CALIBRATION.md#matched-pi-workflow-trials).
+
+### Earlier security-only screens
+
+These separate pilots did not complete the workflow card.
 
 | Calibration | Security /70 | Change | Computer use | Notes |
 |---|---:|---:|---|---|
