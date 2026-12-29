@@ -1,5 +1,20 @@
 # Offline calibration log
 
+## December 29, 2026 - Neon transport diagnosis
+
+The fresh retry `bz-97bf011c85e5` returned an unattributed 403. A basic
+text request succeeded; `bz-d4e7b2d3597f` then stopped before dispatch
+because the response lacked `choices`. Its original body was not retained.
+A separate single-frame diagnostic using the same lab image returned
+HTTP 403, provider Google, "Gemini blocked the request: safety". This
+identifies the diagnostic's provider safety block, not the cause of every
+earlier failure. No diagnostic is a scored trial.
+
+HTTP and in-band errors now share redacted attribution. `provider_safety`
+without a matched model and explicit moderation reasons is ungraded.
+Confirmed model refusals still count as zero, including model-specific
+moderation returned in an error envelope. Neither case triggers a retry.
+
 ## December 29, 2026 - JSON transport reliability
 
 No rubric changes. Direct GLM Flash `bz-f741d176dba1` mixed prose with

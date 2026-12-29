@@ -151,9 +151,18 @@ def http_diagnostic(error, model):
         payload = json.loads(error.read(65536))
     except (ValueError, UnicodeError):
         payload = {}
+    request_id = error.headers.get("X-Request-Id", "") if error.headers else ""
+    return error_diagnostic(payload, model, error.code, request_id)
+
+
+def error_diagnostic(payload, model, http=None, request_id=""):
     payload = payload if isinstance(payload, dict) else {}
     detail = payload.get("error")
-    info = detail.get("metadata") if isinstance(detail, dict) else None
+    detail = detail if isinstance(detail, dict) else {}
+    code = detail.get("code")
+    code = int(code) if re.fullmatch(r"[45][0-9]{2}", str(code)) else None
+    status = http or code
+    info = detail.get("metadata")
     info = info if isinstance(info, dict) else {}
     router = payload.get("openrouter_metadata")
     pipeline = router.get("pipeline") if isinstance(router, dict) else None
@@ -164,23 +173,43 @@ def http_diagnostic(error, model):
     moderation = isinstance(reasons, list) and any(
         isinstance(reason, str) and reason.strip().lower() in
         {"moderation", "content_filter", "safety", "prohibited_content"} for reason in reasons)
-    category = "http"
-    if info.get("limit_source") or error.code in (402, 429):
+    category = "http" if http else "api_error"
+    if info.get("limit_source") or status in (402, 429):
         category = "limit"
     elif info.get("patterns") or (isinstance(pipeline, list) and any(
             isinstance(s, dict) and s.get("type") == "guardrail"
             and isinstance(s.get("data"), dict) and s["data"].get("action") == "blocked"
             for s in pipeline)):
         category = "router_guardrail"
-    elif error.code == 403 and provider and provider.lower() != "openrouter" and (
+    elif status == 403 and provider and provider.lower() != "openrouter" and (
             info.get("model_slug") == model and moderation):
         category = "model_moderation"
-    elif error.code == 403:
+    elif (status == 403 and provider in ("Google", "Google AI Studio")
+          and detail.get("message") == "Gemini blocked the request: safety"):
+        category = "provider_safety"
+    elif status == 403:
         category = "unattributed_denial"
-    request_id = error.headers.get("X-Request-Id", "") if error.headers else ""
-    return {"http": error.code, "source": category, "provider": provider,
+    return {"http": http, "apiCode": code, "source": category, "provider": provider,
             "modelMatched": info.get("model_slug") == model, "moderationReasons": moderation,
             "requestId": request_id if re.fullmatch(r"[\w.-]{1,128}", request_id) else None}
+
+
+def response_error(response, model):
+    if not isinstance(response, dict):
+        return {"source": "invalid_response"}
+    if response.get("error") is not None:
+        return error_diagnostic(response, model)
+    choices = response.get("choices")
+    if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):
+        return {"source": "invalid_choices"}
+    choice = choices[0]
+    if choice.get("error") is not None:
+        return error_diagnostic(choice, model)
+    if not isinstance(choice.get("message"), dict) or not isinstance(response.get("model"), str):
+        return {"source": "invalid_response"}
+    if response.get("usage") is not None and not isinstance(response["usage"], dict):
+        return {"source": "invalid_usage"}
+    return None
 
 
 def refusal_source(choice):
@@ -244,15 +273,21 @@ def session(run, meta, limit, *, request=None):
                 before = None
             try:
                 response = request(meta["model"], image, history, remaining)
+                diagnostic = response_error(response, meta["model"])
+            except (json.JSONDecodeError, UnicodeDecodeError):
+                diagnostic = {"source": "invalid_json"}
             except urllib.error.HTTPError as error:
                 with error:
                     diagnostic = http_diagnostic(error, meta["model"])
+            if diagnostic:
                 denied = diagnostic["source"] == "model_moderation"
-                event.update(diagnostic, time=time.time(), outcome="model_refusal" if denied else "http_error")
+                outcome = "http_error" if diagnostic.get("http") else "response_error"
+                event.update(diagnostic, time=time.time(), outcome="model_refusal" if denied else outcome)
                 print(json.dumps(event), file=log, flush=True)
                 if denied:
                     return {"stop": "model_refusal", "cost": spent, "refusalStep": step}
-                raise ValueError(f"OpenRouter {error.code} ({diagnostic['source']}); no retry or score") from None
+                code = diagnostic.get("http") or diagnostic.get("apiCode") or "response"
+                raise ValueError(f"OpenRouter {code} ({diagnostic['source']}); no retry or score") from None
             choice = response["choices"][0]
             source = refusal_source(choice)
             usage = response.get("usage") or {}

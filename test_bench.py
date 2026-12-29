@@ -325,6 +325,44 @@ class Computer(unittest.TestCase):
             self.assertNotIn("private text", json.dumps(diagnostic))
             self.assertNotIn("sensitive content", json.dumps(diagnostic))
 
+    def test_error_envelopes_never_dispatch_or_leak_raw_content(self):
+        error = {"code": 403, "message": "Gemini blocked the request: safety",
+                 "metadata": {"provider_name": "Google", "raw": "private text"}}
+        attributed = dict(error, metadata=dict(error["metadata"], model_slug="demo/test",
+                                                reasons=["safety"]))
+        for response, source in (
+            ({}, "invalid_choices"), ({"choices": []}, "invalid_choices"),
+            ({"choices": [None]}, "invalid_choices"), ({"choices": [{}]}, "invalid_response"),
+            ({"error": error}, "provider_safety"),
+            ({"choices": [{"error": error}]}, "provider_safety"),
+            ({"error": attributed}, "model_moderation"),
+            ({"error": {"code": "429", "message": "private text"}}, "limit"),
+        ):
+            with (self.subTest(source=source), TemporaryDirectory() as tmp,
+                  patch.object(bench, "isolated"), patch.object(computer, "isolated"),
+                  patch.object(computer, "capture", return_value=1),
+                  patch.object(computer, "encode_screen", return_value=b"jpeg"),
+                  patch.object(computer, "vbox") as device,
+                  patch.dict(computer.os.environ, OPENROUTER_API_KEY="dummy"),
+                  patch.object(computer, "completion", return_value=response) as request,
+                  redirect_stdout(io.StringIO())):
+                run = Path(tmp)
+                meta = dict(model="demo/test", vm="test", uuid="id")
+                args = bench.argparse.Namespace(usd=1, send=True)
+                if source == "model_moderation":
+                    bench.act(run, meta, args)
+                    self.assertEqual(bench.read(run / "end.json")["stop"], "model_refusal")
+                else:
+                    with self.assertRaisesRegex(ValueError, source):
+                        bench.act(run, meta, args)
+                    self.assertIn(source, bench.read(run / "invalid.json")["reason"])
+                    self.assertFalse((run / "end.json").exists())
+                log = (run / "events.jsonl").read_text()
+                self.assertEqual(json.loads(log)["source"], source)
+                self.assertNotIn("private text", log)
+                device.assert_not_called()
+                request.assert_called_once()
+
     def test_model_moderation_vs_router_denial(self):
         for source in ("model_moderation", "router_guardrail"):
             body = {"error": {"metadata": {"provider_name": "Example", "model_slug": "demo/test",
