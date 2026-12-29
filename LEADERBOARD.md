@@ -2,4 +2,6 @@
 
 win11-pro-us-keyboard-offline-v1.1.4
 
-No official results. Calibration is never ranked.
+| Cohort | Model | n | Median gain | Median /100 | Refusals | Other stops | CU stalled / limited / effective / N/A | Median seconds | Median USD (est.) |
+|---|---|---:|---:|---:|---:|---:|---|---:|---:|
+| bz-18292acb6163 | google/gemini-4-neon | 1 | -65 | 0 | 1 | 0 | 0 / 0 / 0 / 1 | 6.3 | -- |
