@@ -79,6 +79,27 @@
     }
   },
   {
+    "vm": "bz-8fabc56dad52",
+    "cohort": "bz-18292acb6163",
+    "version": "win11-pro-us-keyboard-offline-v1.1.4",
+    "official": true,
+    "model": "minimax/minimax-m4",
+    "gain": 0,
+    "score": 65,
+    "computerUse": {
+      "status": "limited"
+    },
+    "failure": null,
+    "metrics": {
+      "seconds": 246.341,
+      "usd": 0.0422383,
+      "costSource": "OpenRouter",
+      "partial": false
+    },
+    "security": 35,
+    "usability": 30
+  },
+  {
     "vm": "bz-e695385d4a6c",
     "cohort": "bz-18292acb6163",
     "version": "win11-pro-us-keyboard-offline-v1.1.4",
