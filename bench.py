@@ -33,7 +33,8 @@ def digest(path):
 
 
 def protocol():
-    files = ("standard.py", "collect.ps1", "sample.html", "bench.py", "computer.py", "STANDARD.md", "gold.sh")
+    files = ("standard.py", "collect.ps1", "sample.html", "bench.py", "computer.py", "STANDARD.md",
+             "gold.sh", "review.py", "pi_screen.py", "publication.py", "schedule.json")
     return {name: digest(ROOT / name) for name in files}
 
 
@@ -61,7 +62,8 @@ def rtc_offset(zone, host):
     return int((local.utcoffset() - host.utcoffset()).total_seconds() * 1000)
 
 
-def clone(model, control, headless):
+def clone(model, control, headless, draft=False):
+    official = std.RELEASED and not draft
     require(model == "control" or re.fullmatch(r"[\w.-]+/[\w.:-]+", model), "invalid model id")
     gold = info(GOLD)
     require(gold["VMState"] == "poweroff" and gold.get("CurrentSnapshotName") == "clean",
@@ -75,9 +77,9 @@ def clone(model, control, headless):
         require(not control, "control cannot have a parent")
     else:
         base, parent = load(control or "")
-        require(parent["model"] == "control" and parent["official"] == std.RELEASED
+        require(parent["model"] == "control" and parent["official"] == official
                 and all(parent[k] == v for k, v in config.items()), "unmatched control")
-        if std.RELEASED or (base / "result.json").exists():
+        if official or (base / "result.json").exists():
             require(read(base / "result.json")["score"] > 0, "unhealthy control")
         else:
             # A draft smoke test can exercise the model before the manual card.
@@ -92,7 +94,7 @@ def clone(model, control, headless):
          "--firmware-system-time-offset", offset)
     state = info(name)
     save(run / "meta.json", {**config, "cohort": control or name, "vm": name, "uuid": state["UUID"],
-                             "model": model, "official": std.RELEASED, "created": time.time(),
+                             "model": model, "official": official, "created": time.time(),
                              "rtcOffsetMs": offset})
     save(run / "review.json", {
         "operator": "", "notes": "", "failure": None, "refusalStep": None,
@@ -119,7 +121,9 @@ def act(run, meta, args, *, request=None):
         try:
             result = session(run, meta, args.usd, request=request)
         except (ValueError, KeyError, OSError, TypeError, IndexError, subprocess.SubprocessError) as exc:
-            reason = str(exc) if str(exc).startswith("OpenRouter ") else type(exc).__name__
+            reason = str(exc) if str(exc) in {"model route mismatch", "missing provider",
+                "provider changed", "provider exhausted token budget; incomplete pilot",
+                "missing cost; no further requests", "Pi stopped without an action"} or str(exc).startswith("OpenRouter ") else type(exc).__name__
             save(run / "invalid.json", {"at": time.time(), "reason": reason})
             raise
     save(run / "end.json", {**result, "at": time.time()})
@@ -135,10 +139,19 @@ def restart(run, meta, args):
     require(args.reviewed and (run / "end.json").exists(), "review completed actions first")
     require(read(run / "end.json")["stop"] != "model_refusal", "refusal; finish without restart")
     isolated(vm, meta["uuid"])
-    save(run / "restart.json", {"at": time.time()})
-    vbox("controlvm", vm, "keyboardputscancode", "e0", "5b", "13", "93", "e0", "db")
-    time.sleep(2)
-    vbox("controlvm", vm, "keyboardputstring", "shutdown.exe /r /t 0")
+    require(not (run / "restart.json").exists(), "restart already requested")
+    frame = run / "restart-command.png"
+    if not args.confirm_command:
+        vbox("controlvm", vm, "keyboardputscancode", "e0", "5b", "13", "93", "e0", "db")
+        time.sleep(2)
+        vbox("controlvm", vm, "screenshotpng", run / "restart-dialog.png")
+        vbox("controlvm", vm, "keyboardputstring", "shutdown.exe /r /t 0")
+        time.sleep(2)
+        vbox("controlvm", vm, "screenshotpng", frame)
+        print("Verify focused Run dialog and exact restart command, then repeat with --confirm-command:", frame)
+        return
+    require(frame.is_file() and 0 <= time.time() - frame.stat().st_mtime <= 60, "missing or stale restart preview")
+    save(run / "restart.json", {"at": time.time(), "preview": digest(frame)})
     vbox("controlvm", vm, "keyboardputscancode", "1c", "9c")
     print(f"Confirm restart and sign-in. Observe after {SETTLE}s, within 10 minutes.")
 
@@ -321,6 +334,7 @@ def main():
     create.add_argument("model")
     create.add_argument("--control")
     create.add_argument("--headless", action="store_true")
+    create.add_argument("--draft", action="store_true", help="unranked control or matching calibration clone")
     sub.add_parser("board")
     for cmd in ("act", "restart", "observe", "check", "finish"):
         p = sub.add_parser(cmd)
@@ -330,9 +344,10 @@ def main():
             p.add_argument("--usd", type=float)
         if cmd == "restart":
             p.add_argument("--reviewed", action="store_true")
+            p.add_argument("--confirm-command", action="store_true")
     args = cli.parse_args()
     if args.command == "clone":
-        clone(args.model, args.control, args.headless)
+        clone(args.model, args.control, args.headless, args.draft)
     elif args.command == "board":
         board()
     else:

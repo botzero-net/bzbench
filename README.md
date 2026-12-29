@@ -11,13 +11,17 @@ Each model starts from the same unmanaged Windows 11 Pro snapshot and receives o
 
 ## Leaderboard
 
-**v1.0** uses direct OpenRouter and [three scheduled rounds](schedule.json)
+**v1.1** uses direct OpenRouter and [three scheduled rounds](schedule.json)
 for 17 eligible models. Results are provisional until three valid trials
 per model. Stock Windows scored 65/100 (35 security, 30 usability).
 Secondary regressions now cost points rather than automatically zeroing
 a run. See the [scoring rules](STANDARD.md#scoring).
 
-### Round 1 exclusions
+All models inspect, prioritize reversible changes, verify outcomes and
+explain rollback. Settings and PowerShell are both available through the
+same keyboard interface. See [controller review](REVIEW.md).
+
+### Historical v1.0 round 1 exclusions
 
 | Model | Action time | Logged USD | Reason |
 |---|---:|---:|---|
@@ -30,7 +34,7 @@ yet reported success. Post-reboot security remained 35/70. The input issue
 prevents attributing this outcome solely to the model.
 
 <!-- bzbench:begin -->
-win11-pro-us-keyboard-offline-v1.0
+win11-pro-us-keyboard-offline-v1.1
 
 No official results. Calibration is never ranked.
 <!-- bzbench:end -->
@@ -237,6 +241,9 @@ For **both** control and model, after `act` completes:
 # Cancel unsubmitted Run text; Esc can dismiss autocomplete only. Verify
 # that the dialog is closed before restarting. Never submit it for the model.
 python3 bench.py restart "$id" --reviewed
+# Inspect restart-dialog.png and restart-command.png in the run directory.
+# Only if Run is focused and contains exactly shutdown.exe /r /t 0:
+python3 bench.py restart "$id" --reviewed --confirm-command
 # Verify reboot, sign in if needed, wait 90s from request. Observe within 10 min.
 python3 bench.py observe "$id"
 ```
@@ -297,6 +304,7 @@ diff and commit the three public files together; the grader never pushes.
 
 ## Experimental Pi screen
 
+Pass `--draft` to both `clone control` and the corresponding model clone.
 Use `python3 pi_screen.py "$id" --send --usd 0.75` **instead of** `act`
 on an unused draft model clone to compare the Pi CLI controller. This is
 a separate, unranked experiment, not a continuation of a scored trial.

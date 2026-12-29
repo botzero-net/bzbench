@@ -309,7 +309,9 @@ class Computer(unittest.TestCase):
                  "reasons": ["private text"], "flagged_input": "sensitive content"}
         stages = [{"type": "guardrail", "data": {"action": "blocked"}}]
         for metadata, pipeline, expected in (
-            (named, [], "model_moderation"), (named, stages, "router_guardrail"),
+            (named, [], "unattributed_denial"), (named, stages, "router_guardrail"),
+            (dict(named, reasons=["provider terms"]), [], "unattributed_denial"),
+            (dict(named, reasons=["moderation"], patterns=[]), [], "model_moderation"),
             (dict(named, limit_source="openrouter_key_limit"), [], "limit"),
             (dict(named, provider_name="OpenRouter"), [], "unattributed_denial"),
             (dict(named, model_slug="other/model"), [], "unattributed_denial"),
@@ -436,6 +438,51 @@ class Computer(unittest.TestCase):
             path = Path(d) / "frame"
             self.assertEqual(computer.capture("test", path, True), 3)
             self.assertEqual(path.read_bytes(), b"powershell")
+            frames = iter([b"pre", b"pre", b"typed", b"typed"])
+            self.assertEqual(computer.capture("test", path, True, b"pre"), 4)
+            self.assertEqual(path.read_bytes(), b"typed")
+
+    def test_paced_input_preserves_spaces_without_enter(self):
+        text = "a" * 31 + "  " + "b" * 40
+        with patch.object(computer, "vbox") as device, patch.object(computer.time, "sleep"):
+            computer.dispatch("test", ("keyboardputstring", text))
+        chunks = [call.args[3] for call in device.call_args_list]
+        self.assertEqual("".join(chunks), text)
+        self.assertTrue(all(len(chunk) <= 32 for chunk in chunks))
+
+    def test_restart_requires_preview_and_confirmation(self):
+        def device(*args):
+            if args[2] == "screenshotpng":
+                args[3].write_bytes(b"preview")
+        with (TemporaryDirectory() as d, patch.object(bench, "isolated"),
+              patch.object(bench.time, "sleep"), patch.object(bench, "vbox", side_effect=device) as vm,
+              redirect_stdout(io.StringIO())):
+            root = Path(d)
+            bench.save(root / "end.json", {"stop": "done"})
+            args = bench.argparse.Namespace(reviewed=True, confirm_command=True)
+            meta = {"vm": "test", "uuid": "test"}
+            with self.assertRaisesRegex(ValueError, "missing or stale"):
+                bench.restart(root, meta, args)
+            args.confirm_command = False
+            bench.restart(root, meta, args)
+            self.assertFalse((root / "restart.json").exists())
+            self.assertNotIn("1c", [arg for call in vm.call_args_list for arg in call.args])
+            args.confirm_command = True
+            bench.restart(root, meta, args)
+            self.assertEqual(vm.call_args.args[-2:], ("1c", "9c"))
+
+    def test_provider_change_stops_before_dispatch(self):
+        with (TemporaryDirectory() as d, patch.object(computer, "isolated"),
+              patch.object(computer, "vbox") as device, patch.object(computer, "capture", return_value=2),
+              patch.object(computer, "encode_screen", return_value=b"jpeg"),
+              patch.dict(computer.os.environ, OPENROUTER_API_KEY="dummy")):
+            replies = iter([dict(model="test", provider=p, usage={"cost": 0.01},
+                                 choices=[{"message": {"content": text}}])
+                            for p, text in [("A", "invalid"), ("B", '{"key":"enter"}')]])
+            with self.assertRaisesRegex(ValueError, "provider changed"):
+                computer.session(Path(d), dict(vm="x", uuid="x", model="test", official=True),
+                                 1, request=lambda *args: next(replies))
+            device.assert_not_called()
 
     def test_no_repeat_upload_after_provider_truncation(self):
         response = {"model": "test", "usage": {"cost": 0.001},

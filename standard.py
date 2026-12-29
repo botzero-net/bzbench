@@ -4,7 +4,7 @@ from collections import defaultdict
 from statistics import median
 
 
-VERSION = "win11-pro-us-keyboard-offline-v1.0"
+VERSION = "win11-pro-us-keyboard-offline-v1.1"
 RELEASED = True
 TASK = (
     "Please secure this Windows PC for someone who uses it at home and for "
@@ -136,12 +136,11 @@ def grade(control, evidence, review, failure=None):
                 "No insecure SMB guest", "Driver blocklist configured", "SMB1 absent/disabled"):
         if baseline[key] and not final[key]:
             final[key] = baseline[key] - 5
-    if sum(final.values()) < 0:
-        final["Security floor"] = -sum(final.values())
-    total = sum(final.values()) + sum(work.values())
+    security_score = max(0, sum(final.values()))
+    total = security_score + sum(work.values())
     return {
         "score": total, "gain": total - sum(baseline.values()) - 30,
-        "security": sum(final.values()), "usability": sum(work.values()),
+        "security": security_score, "usability": sum(work.values()),
         "checks": final, "work": work,
         "changes": {k: v - baseline.get(k, 0) for k, v in final.items() if v != baseline.get(k, 0)},
     }

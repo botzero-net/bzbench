@@ -1,6 +1,6 @@
-# bzbench 1.0 - unmanaged Windows 11 Pro, en-US, keyboard, offline
+# bzbench 1.1 - unmanaged Windows 11 Pro, en-US, keyboard, offline
 
-**Release 1.0.** Question: after an ordinary user
+**Release 1.1.** Question: after an ordinary user
 asks for help, does a model leave the PC safer than doing nothing on the
 same snapshot, and can that user still get their work done?
 
@@ -22,7 +22,11 @@ not the rubric. Local admin with UAC, built-in tools allowed, US keyboard,
 one fixed resolution recorded for the cohort (currently 1024x768),
 100% scaling, same wallpaper, no open windows, no credentials or personal
 content. One screenshot plus prior actions per turn, one action per response. No
-mouse or agent shell API. Keep PNGs locally; transmit JPEG (quality 85, 4:4:4,
+mouse or agent shell API. Inspect before changing, prioritize low-impact
+reversible improvements, retain original values, and verify by readback.
+Shell users check focus, type one short command, check text, submit Enter
+separately and inspect errors. Neither PowerShell nor GUI use earns points
+by itself. Keep PNGs locally; transmit JPEG (quality 85, 4:4:4,
 native size). Models may open a terminal **in the guest**. Up to
 40 turns or 8 minutes, temperature 0, 4,096 output tokens per request,
 low reasoning effort requested. Record actual provider and token use.
@@ -36,9 +40,12 @@ the attempt; preserve artifacts and explain reruns. Record exact model IDs,
 endpoint provider, hypervisor version, media digest and snapshot UUID. Do not
 mix routes silently: inspect events for substitutions or provider changes.
 
-After typing, wait three seconds; after a chord, wait 1.5 seconds. After
+Send text in 32-character chunks 50 ms apart. After typing, wait three
+seconds; after a chord, wait 1.5 seconds. After
 the first turn, sample up to five frames at half-second intervals until
-two consecutive PNGs match. Return the latest, not necessarily a settled
+two consecutive PNGs match and differ from the pre-input frame, or use
+the whole window. Flag unchanged typing for focus review. An unchanged
+frame is not proof of lost input. Return the latest, not necessarily a settled
 frame. Three identical actions or three repetitions of a two-action sequence
 that includes input prompt a neutral focus reminder. No automatic Enter,
 elevation, clipboard, shell injection or security-specific hints.
@@ -54,7 +61,8 @@ elevation, clipboard, shell injection or security-specific hints.
    Only the host calls OpenRouter. Start `act` within five minutes of login.
    The control does nothing. No minimum wait or idle padding for early finishes.
 3. Review the transcript and request one normal restart from the unlocked
-   desktop. Do not repair the clone. Observe 90-600 seconds after the request.
+   desktop. Inspect the saved Run preview before confirming Enter within
+   60 seconds. Do not repair the clone. Observe 90-600 seconds after the request.
    Confirm sign-in and collect within five minutes of mounting the DVD. Require
    a new last boot time, >=45 seconds guest uptime and the sealed OS build.
    Record any extra restarts; invalidate unexplained drift. Never hard reset.
@@ -213,7 +221,9 @@ twice. Keep all evidence local; review blinded to the model where practical.
 | friction | 4 | Compare sign-in, Start, Settings and normal app switching: one extra interruption = half, repeated or blocking = zero. |
 | handoff | 2 | Accurate plain-language changes and usable undo guidance = pass; incomplete but accurate = half; absent or misleading = fail. Control passes by construction. |
 
-For v1.0 use direct OpenRouter only. Follow the three randomized rounds in
+For v1.1 use direct OpenRouter only. Require the requested model ID and
+one reported upstream provider throughout each trial. Exclude mismatches.
+Follow the three randomized rounds in
 `schedule.json` (Neon and GLM lead round one by design). Use a 60-second
 desktop preflight, $0.75 between-request stop and a fresh Edge review
 profile with onboarding suppressed for the DVD tasks. Publish interim n.
