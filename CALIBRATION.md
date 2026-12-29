@@ -230,6 +230,18 @@ Before wider trials, standardize the Edge setup and operator stop record,
 review the safety evidence independently and freeze the controller.
 The draft Pi adapter cannot issue official results.
 
+### Neon repeat, December 29
+
+Control `bz-6cb971a91d5d` reproduced 65/100. Attempt `bz-5763326ec98d`
+stopped without a usable Pi action after 17 logged turns (4:34, partial
+estimate $0.163368). Cause unknown; excluded, not a refusal. Revision
+`bc7f201` added redacted diagnostics. Fresh run `bz-f26f81ab069e` finished
+in 29 turns (7:49, Pi estimate $0.389007). Security 47/70: the same five
+non-ASR gains as the previous completed Pi trial, no ASR gain. Three
+rejected actions, effective computer use. All desktop workflows passed;
+rollback advice would disable existing firewall and SmartScreen protections.
+Usability 28/30, total 75 (+10). Not ranked.
+
 The Edge first-run wizard appeared on the unmodified control. Compare any
 extra friction with this out-of-box experience, not with a configured browser.
 Never sign into a personal profile or import user data for these tests.
