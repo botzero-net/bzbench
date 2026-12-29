@@ -237,6 +237,25 @@ class Calibration(unittest.TestCase):
 
 
 class Computer(unittest.TestCase):
+    def test_pi_failure_records_only_safe_signals(self):
+        with TemporaryDirectory() as d, patch.object(pi_screen.subprocess, "run") as invoke, \
+                patch.dict(pi_screen.os.environ, OPENROUTER_API_KEY="dummy"):
+            root = Path(d)
+            bench.save(root / "controller.json", {})
+            folder = root / "pi"
+            folder.mkdir()
+            msg = dict(role="assistant", model="test/model", provider="openrouter",
+                       stopReason="error", errorMessage="HTTP 429 rate limit Authorization: dummy")
+            invoke.return_value = subprocess.CompletedProcess([], 1, json.dumps(
+                {"type": "message_end", "message": msg}), "private stderr")
+            with self.assertRaises(ValueError):
+                pi_screen.pi_completion(folder, "test/model", b"jpeg", [], 10)
+            diagnostic = bench.read(root / "pi-error.json")
+            self.assertEqual(diagnostic["httpHint"], 429)
+            self.assertEqual(diagnostic["signals"], ["rate limit"])
+            self.assertNotIn("dummy", str(diagnostic))
+            self.assertNotIn("private", str(diagnostic))
+
     def test_alternate_controller_only_for_drafts(self):
         with (TemporaryDirectory() as d, patch.object(bench, "isolated"),
               patch.object(computer, "isolated"), patch.object(computer, "capture", return_value=1),

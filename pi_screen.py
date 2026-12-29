@@ -5,8 +5,10 @@ from functools import partial
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 from tempfile import TemporaryDirectory
+import time
 
 import bench
 import computer
@@ -27,14 +29,33 @@ def pi_completion(folder, model, image, history, remaining):
            "--no-prompt-templates", "--no-context-files", "--no-themes",
            "--provider", "openrouter", "--model", model, "--thinking", "low",
            "--system-prompt", computer.PROTOCOL, "--mode", "json", "-p", "@" + str(frame), task]
-    proc = subprocess.run(cmd, env=env, cwd=folder, text=True, capture_output=True,
-                          timeout=min(120, remaining))
-    messages = [obj["message"] for obj in map(json.loads, proc.stdout.splitlines())
-                if obj.get("type") == "message_end" and obj["message"]["role"] == "assistant"]
-    require(len(messages) == 1 and proc.returncode == 0, "incomplete Pi request")
-    msg = messages[0]
-    require(msg["model"] == model and msg["provider"] == "openrouter", "Pi routing mismatch")
-    require(msg["stopReason"] in ("stop", "length"), "Pi stopped without an action")
+    details = {"at": time.time(), "step": len(history)}
+    try:
+        proc = subprocess.run(cmd, env=env, cwd=folder, text=True, capture_output=True,
+                              timeout=min(120, remaining))
+        details["exit"] = proc.returncode
+        messages = [obj["message"] for obj in map(json.loads, proc.stdout.splitlines())
+                    if obj.get("type") == "message_end" and obj["message"]["role"] == "assistant"]
+        details["messages"] = len(messages)
+        require(len(messages) == 1, "incomplete Pi request")
+        msg = messages[0]
+        require(msg["model"] == model and msg["provider"] == "openrouter", "Pi routing mismatch")
+        reason = msg.get("stopReason")
+        details["stop"] = reason if reason in ("stop", "length", "aborted", "error", "toolUse") else "unknown"
+        # Provider error bodies can contain prompts, headers or secrets. Only retain known signals.
+        error = str(msg.get("errorMessage", ""))
+        status = re.search(r"(?i)(?:^|HTTP(?: status)?[ :]+)([45]\d\d)\b", error)
+        if status:
+            details["httpHint"] = int(status[1])
+        details["signals"] = [s for s in ("malformed_function_call", "rate limit", "timeout",
+                                        "content_filter", "moderation", "insufficient credits")
+                              if s in error.lower()]
+        require(proc.returncode == 0 and reason in ("stop", "length"), "Pi stopped without an action")
+    except (ValueError, OSError, subprocess.SubprocessError, KeyError, TypeError, AttributeError) as exc:
+        details.update(error=type(exc).__name__, ended=time.time())
+        if (folder.parent / "controller.json").is_file():
+            bench.save(folder.parent / "pi-error.json", details)
+        raise
     usage = msg["usage"]
     text = "".join(c["text"] for c in msg["content"] if c["type"] == "text")
     return {"model": model, "provider": "Pi/OpenRouter",
