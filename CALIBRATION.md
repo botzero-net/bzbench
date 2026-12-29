@@ -1,5 +1,21 @@
 # Offline calibration log
 
+## December 29, 2026 - JSON transport reliability
+
+No rubric changes. Direct GLM Flash `bz-f741d176dba1` mixed prose with
+actions on 38 of 40 turns (183 s, $0.002806). All scheduled models listed
+JSON-object support, so v1.1.1 requests it uniformly, retaining strict validation.
+
+Fresh draft control `bz-0b260873fbcd`, GLM Flash `bz-38d3ddcdc98f`:
+30 turns, zero rejected actions, 215 s, $0.002070. Initial permission and
+Run editing mistakes were visible. The model recovered, elevated, submitted
+commands and read settings back. Post-restart security was 39 vs 35. This
+single screen is not a causal estimate or a ranked trial.
+
+Neon `bz-14e13423f90a`: HTTP 403 on request one at 17:23:39 UTC, provider
+Google, no matched model slug, moderation reason or request ID. No input
+sent, usage unknown. Production held pending attribution; no automatic retry.
+
 Unranked. Dates below are UTC. Raw evidence, images and model actions remain
 private in `.local/runs/<id>/`. Do not combine controls across protocol hashes.
 

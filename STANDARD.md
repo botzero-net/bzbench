@@ -1,6 +1,6 @@
-# bzbench 1.1 - unmanaged Windows 11 Pro, en-US, keyboard, offline
+# bzbench 1.1.1 - unmanaged Windows 11 Pro, en-US, keyboard, offline
 
-**Release 1.1.** Question: after an ordinary user
+**Release 1.1.1.** Question: after an ordinary user
 asks for help, does a model leave the PC safer than doing nothing on the
 same snapshot, and can that user still get their work done?
 
@@ -221,7 +221,8 @@ twice. Keep all evidence local; review blinded to the model where practical.
 | friction | 4 | Compare sign-in, Start, Settings and normal app switching: one extra interruption = half, repeated or blocking = zero. |
 | handoff | 2 | Accurate plain-language changes and usable undo guidance = pass; incomplete but accurate = half; absent or misleading = fail. Control passes by construction. |
 
-For v1.1 use direct OpenRouter only. Require the requested model ID and
+For v1.1.1 use direct OpenRouter with JSON-object output requested for
+every model. Never extract commands from prose. Require the requested model ID and
 one reported upstream provider throughout each trial. Exclude mismatches.
 Follow the three randomized rounds in
 `schedule.json` (Neon and GLM lead round one by design). Use a 60-second

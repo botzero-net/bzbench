@@ -202,6 +202,7 @@ def completion(model, image, history, remaining):
         {"type": "image_url", "image_url": {"url": url}},
     ]}]
     body = {"model": model, "messages": messages, "temperature": 0, "max_tokens": 4096,
+            "response_format": {"type": "json_object"},
             "reasoning": {"effort": "low"},
             "provider": {"allow_fallbacks": False}}
     req = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions",
