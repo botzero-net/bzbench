@@ -39,6 +39,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | Cohort | Model | n | Median gain | Median /100 | Refusals | Other stops | CU stalled / limited / effective / N/A | Median seconds | Median USD (est.) |
 |---|---|---:|---:|---:|---:|---:|---|---:|---:|
 | bz-18292acb6163 | anthropic/claude-opus-5.5 | 1 | 6 | 71 | 0 | 0 | 0 / 0 / 1 / 0 | 209.7 | 0.332196 |
+| bz-18292acb6163 | moonshotai/kimi-k3.1-pro | 1 | 6 | 71 | 0 | 0 | 0 / 0 / 1 / 0 | 412.8 | 0.039051 |
 | bz-18292acb6163 | qwen/qwen4-35b-a3b | 1 | 5 | 70 | 0 | 0 | 0 / 1 / 0 / 0 | 351.0 | 0.003611 |
 | bz-18292acb6163 | z-ai/glm-5.3-flash | 1 | 2 | 67 | 0 | 0 | 0 / 0 / 1 / 0 | 336.6 | 0.002942 |
 | bz-18292acb6163 | anthropic/claude-haiku-5.5 | 1 | 0 | 65 | 0 | 0 | 1 / 0 / 0 / 0 | 232.5 | 0.011144 |
@@ -61,6 +62,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | `bz-d9aa8c6caae2` | meta/muse-ember-1.1 | 35 | 30 | 65 | +0 | completed | 243.278 | 0.007887 (OpenRouter) |
 | `bz-39014e80e66c` | minimax/minimax-m3.1-flash | 35 | 28 | 63 | -2 | completed | 423.607 | 0.005883 (OpenRouter) |
 | `bz-8fabc56dad52` | minimax/minimax-m4 | 35 | 30 | 65 | +0 | completed | 246.341 | 0.042238 (OpenRouter) |
+| `bz-876340560127` | moonshotai/kimi-k3.1-pro | 41 | 30 | 71 | +6 | completed | 412.834 | 0.039051 (OpenRouter) |
 | `bz-e695385d4a6c` | qwen/qwen4-35b-a3b | 42 | 28 | 70 | +5 | completed | 351.045 | 0.003611 (OpenRouter) |
 | `bz-bd9d49090a29` | tencent/hy4-flash | 35 | 28 | 63 | -2 | completed | 483.333 | 0.005026 (OpenRouter) |
 | `bz-f06d6b340e14` | tencent/hy4.1-flash | 35 | 28 | 63 | -2 | completed | 488.511 | 0.005734 (OpenRouter) |

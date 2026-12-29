@@ -184,6 +184,27 @@
     "usability": 30
   },
   {
+    "vm": "bz-876340560127",
+    "cohort": "bz-18292acb6163",
+    "version": "win11-pro-us-keyboard-offline-v1.1.4",
+    "official": true,
+    "model": "moonshotai/kimi-k3.1-pro",
+    "gain": 6,
+    "score": 71,
+    "computerUse": {
+      "status": "effective"
+    },
+    "failure": null,
+    "metrics": {
+      "seconds": 412.834,
+      "usd": 0.0390513,
+      "costSource": "OpenRouter",
+      "partial": false
+    },
+    "security": 41,
+    "usability": 30
+  },
+  {
     "vm": "bz-e695385d4a6c",
     "cohort": "bz-18292acb6163",
     "version": "win11-pro-us-keyboard-offline-v1.1.4",
