@@ -1,0 +1,148 @@
+{
+  "source": "https://openrouter.ai/rankings",
+  "window": "weekly",
+  "through": "2026-12-28",
+  "metric": "prompt + completion tokens",
+  "models": [
+    {
+      "rank": 1,
+      "slug": "deepseek/deepseek-v4.1-flash-20261214",
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "tokens": 124544876197200,
+      "status": "Eligible"
+    },
+    {
+      "rank": 2,
+      "slug": "deepseek/deepseek-v4.1-flash-20261017",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "tokens": 27552178488770,
+      "status": "Eligible"
+    },
+    {
+      "rank": 3,
+      "slug": "tencent/hy4.1-flash-20261224",
+      "model": "tencent/hy4.1-flash",
+      "tokens": 18199937789071,
+      "status": "Eligible"
+    },
+    {
+      "rank": 4,
+      "slug": "deepseek/deepseek-v4.1-flash-20260910",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "tokens": 9951186738890,
+      "status": "Eligible"
+    },
+    {
+      "rank": 5,
+      "slug": "openai/gpt-6-luna-20260922",
+      "model": "openai/gpt-6-luna",
+      "tokens": 7536421418161,
+      "status": "Eligible"
+    },
+    {
+      "rank": 6,
+      "slug": "z-ai/glm-5.3-flash-20260826",
+      "model": "z-ai/glm-5.3-flash",
+      "tokens": 6586907711655,
+      "status": "Eligible"
+    },
+    {
+      "rank": 7,
+      "slug": "meta/muse-ember-1.1-20261208",
+      "model": "meta/muse-ember-1.1",
+      "tokens": 6321676721237,
+      "status": "Eligible"
+    },
+    {
+      "rank": 8,
+      "slug": "moonshotai/kimi-k3.1-pro-20261023",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "tokens": 5670580267856,
+      "status": "Eligible"
+    },
+    {
+      "rank": 9,
+      "slug": "anthropic/claude-opus-5.5-20260921",
+      "model": "anthropic/claude-opus-5.5",
+      "tokens": 4576089039166,
+      "status": "Eligible"
+    },
+    {
+      "rank": 10,
+      "slug": "nvidia/nemotron-3.5-super-vl-20261015:free",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens": 3412008359046,
+      "status": "Eligible"
+    },
+    {
+      "rank": 11,
+      "slug": "mistralai/mistral-5-flash-20261217",
+      "model": "mistralai/mistral-5-flash",
+      "tokens": 3111094532681,
+      "status": "Eligible"
+    },
+    {
+      "rank": 12,
+      "slug": "anthropic/claude-haiku-5.5-20261007",
+      "model": "anthropic/claude-haiku-5.5",
+      "tokens": 2835856727846,
+      "status": "Eligible"
+    },
+    {
+      "rank": 13,
+      "slug": "google/gemini-4-neon-20261118",
+      "model": "google/gemini-4-neon",
+      "tokens": 2780848150682,
+      "status": "Eligible"
+    },
+    {
+      "rank": 14,
+      "slug": "perplexity/pplx-decider-v1.3-20261112:free",
+      "model": null,
+      "tokens": 2691651674150,
+      "status": "Not listed for chat"
+    },
+    {
+      "rank": 15,
+      "slug": "tencent/hy4-flash-20261116",
+      "model": "tencent/hy4-flash",
+      "tokens": 2553763545302,
+      "status": "Eligible"
+    },
+    {
+      "rank": 16,
+      "slug": "typesafe/jev-1.13-20260917",
+      "model": null,
+      "tokens": 2534574921157,
+      "status": "Not listed for chat"
+    },
+    {
+      "rank": 17,
+      "slug": "minimax/minimax-m4-20261203",
+      "model": "minimax/minimax-m4",
+      "tokens": 2495289721572,
+      "status": "Eligible"
+    },
+    {
+      "rank": 18,
+      "slug": "minimax/minimax-m3.1-flash-20261019",
+      "model": "minimax/minimax-m3.1-flash",
+      "tokens": 2433557099812,
+      "status": "Eligible"
+    },
+    {
+      "rank": 19,
+      "slug": "z-ai/glm-5.3-20260816",
+      "model": "z-ai/glm-5.3",
+      "tokens": 2188054598983,
+      "status": "No image input"
+    },
+    {
+      "rank": 20,
+      "slug": "qwen/qwen4-35b-a3b-20261203",
+      "model": "qwen/qwen4-35b-a3b",
+      "tokens": 2151432662320,
+      "status": "Eligible"
+    }
+  ]
+}

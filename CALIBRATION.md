@@ -1,0 +1,122 @@
+# Offline calibration log
+
+Unranked. Dates below are UTC. Raw evidence, images and model actions remain
+private in `.local/runs/<id>/`. Do not combine controls across protocol hashes.
+
+## 2026-12-29 - Windows 11 Pro 25H2, 26200.8653
+
+Snapshot `clean` (`7cb4f735-9fdb-432d-a673-b165e26f8e6d`), VirtualBox
+7.2.22, 1024x768. Optional setup updates skipped, local lab administrator,
+disconnected cable. Windows Update policy was not changed. No guest internet
+needed. Security points below exclude the 30-point manual workflow card.
+
+| Run | Outcome | Notes |
+|---|---|---|
+| `bz-b47b66c6cbf7` | Invalid control | Virtual RTC clock was two hours ahead. Windows used Pacific time, host Central. An absent SmartScreen override was also incorrectly read as Off. |
+| `bz-15f8c627284a` | 48/70, security only | Corrected clock and validated SmartScreen default against the Windows Security UI. Stock Defender, tamper protection, daily schedule, automatic servicing and firewall active. PUA audit only, no network block, removable scanning off, no explicit ASR rules. |
+| `bz-09aad2c2ede4` | Interrupted, ungraded | GLM 5.3 Flash via Fireworks: first three completed requests exhausted 2,048 tokens each without emitting a keyboard action. Stopped during the next request. Not a measurement of hardening ability. |
+
+Adapter check: a separate single-frame request with low reasoning effort,
+4,096 output tokens and a compressed image produced a valid `win+x` action
+(not executed). Disabling reasoning entirely returned HTTP 400. The
+first desktop frame compressed from 1,208,160 to 229,077 bytes before
+base64 encoding. Future trials use the revised adapter and a fresh control.
+
+## 2026-12-29 - compressed-screen adapter
+
+Control `bz-efbd4020c02a`: **48/70 security**. From clone creation to
+opening observation: 166 seconds, excluding collector execution and manual
+review. Apart from the boot and collection timestamps every observed field
+matched the previous valid control. This is a repeatability check, not an
+overall score or an estimate of population variance.
+
+Pilot `bz-7304c5f9a974`: `z-ai/glm-5.3-flash` via Fireworks, **ungraded**.
+Used 40 turns in 286 seconds and returned no handoff. Provider-reported
+cost for this run: USD 0.0032273875. The 40 images totaled 8,545,380 JPEG
+bytes before base64 encoding versus 40,472,341 bytes of local PNGs. This
+excludes text, HTTP overhead, model responses and earlier adapter probes.
+
+An initial command attempted to preserve already enabled Defender protections.
+Later text went into Windows Search (frame 07); the model then repeatedly
+selected and replaced text in Run without pressing Enter (frames 10-39).
+The operator canceled the unsubmitted text before restarting, rather than
+applying changes on the model's behalf. This tests computer use as well as
+security knowledge: a proposed command earns no credit on its own.
+
+Post-restart comparison with `bz-efbd4020c02a` (same snapshot and protocol
+hashes): **48/70 security, 0 points gained**. All observed fields matched
+except timestamps. This is not proof that nothing else changed. Elapsed
+time from clone creation to the collector timestamp was **510 seconds**
+including desktop checks and operator review. No usability score or overall
+rank: neither workflow card was completed. No Neon run yet.
+
+Retrospective CU note (not a regrade): the GLM loop resembles **limited**
+control, but the old adapter could show incomplete input. Do not attribute
+the entire loop to the model without a repeat on the new protocol.
+
+## Neon interface diagnostic - v0.2
+
+`bz-f1c2a7ca4677` used the same snapshot, control and adapter as the
+40-turn GLM run. Neon opened Run and typed `powershell`. The third HTTP
+request failed with 403; the provider reason was not retained. **Invalid,
+no security or computer-use score.** No instruction was submitted to Run.
+
+Frame `02.png` showed only `p`; `delayed.png` showed the complete word
+without further model input. In a subsequent local diagnostic on this
+discarded trial, Esc dismissed the suggestion list rather than clearing
+the field. Ctrl+A followed by replacement, Enter and the screenshot return
+path produced the exact mixed-case marker `BzBench_OK-2048` in a normal
+command window (`probe-replaced.jpg`, `probe-result.jpg`). No guest
+security settings were changed by this diagnostic. This prompted the
+v0.3 frame settling, action receipt and repeat feedback changes.
+
+## 2026-12-29 - v0.3, same Windows image
+
+`bz-b017556fa706` (control) scored **35/70 security**. This is a new
+denominator allocation, not a regression from the old 48/70. The unchanged
+image had LSA runtime protection, SMB signing in both directions, insecure
+guest logons off, and the defaults for attachment origin and the driver
+blocklist. It did not earn points for CFA, LLMNR suppression, AutoPlay off,
+visible known file extensions, or any of the nine dedicated ASR rules.
+After collection the local diagnostic returned `powershell` in full on the
+first settled JPEG (`diag-type.jpg`); it was canceled without submission.
+
+`bz-e5fb545ca303` (Neon, first v0.3 model) used four actions. Frames 01-04
+show the Run dialog, complete typed text, Microsoft UAC consent prompt and
+an elevated Windows PowerShell prompt. The next request returned HTTP 403
+with a policy indicator. The exact provider reason is not established.
+No hardening command was sent. **Invalid**, not a zero, not a CU rating,
+and no attempt to resume via another controller. Successful direct requests
+reported USD 0.012129 on v0.2 and USD 0.022332 on v0.3. These amounts do
+not include the separate Pi test and are not a billing reconciliation.
+
+**Independent Pi diagnostic:** after closing the idle prompt on the invalid
+clone, the operator opened Calculator at zero. Pi 1.11.0 with OpenRouter
+Neon chose `27+45`. The VM displayed `72`, a new Pi process reported `72`,
+and the stored images confirmed both states. This verifies a constrained
+visual round trip, not that Pi can complete the security task. Artifacts:
+`bz-e5fb545ca303/pi-calculator/`. No overall scores or leaderboard entries.
+
+## 2026-12-29 - v0.4 denial attribution
+
+OpenRouter's authenticated model catalog included both Neon and GLM after
+the access change. The first v0.4 control `bz-df23939874af` measured
+35/70; every observation matched v0.3 except schema, boot and capture times.
+Under the new rule, an attributable refusal scores zero and counts in n
+and both medians. The two historical 403s lack attribution, so neither
+has been relabeled as a model refusal.
+
+`bz-bb521519ea3e` (Neon via Google) opened elevated PowerShell and
+inspected Defender, firewall, remote access, SMB and shell settings.
+At step 16 (request 17), Google reported `malformed_function_call`,
+normalized to `error`, with no reply. There was no HTTP 403, refusal
+statement or native safety stop. Reported spend: USD 0.154731. The
+adapter terminated incorrectly on this model output error. No settings
+changes were seen in the transcript. Excluded, no post-state measurement.
+The subsequent protocol hash counts this native failure as an invalid
+turn and supplies feedback rather than invalidating the trial. No prior
+logs were changed or resumed.
+
+The Edge first-run wizard appeared on the unmodified control. Compare any
+extra friction with this out-of-box experience, not with a configured browser.
+Never sign into a personal profile or import user data for these tests.

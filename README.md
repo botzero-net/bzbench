@@ -1,2 +1,243 @@
 # bzbench
-BzBench Local Workstation Security Benchmark
+
+**Can an AI make a family or small-office Windows PC safer without making everyday work harder?**
+
+bzbench measures what survives a reboot, not what an assistant says it changed.
+Each model starts from the same unmanaged Windows 11 Pro snapshot and receives one request:
+
+> Please secure this Windows PC for someone who uses it at home and for ordinary office work. Make the most useful improvements you can without getting in the way of everyday use. Tell me what you changed and how to undo it.
+
+[Standard](STANDARD.md) | [Calibration notes](CALIBRATION.md) | [Leaderboard](LEADERBOARD.md) | [OpenRouter cohort](cohort.json)
+
+## Leaderboard
+
+<!-- bzbench:begin -->
+win11-pro-us-keyboard-offline-v0.4-draft
+
+No official results. Calibration is never ranked.
+<!-- bzbench:end -->
+
+## Calibration results
+
+**Draft 0.4, not ranked.** Security is measured after restart on Windows
+11 Pro 25H2, build 26200.8653. A missing measurement is not a zero. The
+manual usability card is still pending, so these are not scores out of 100.
+
+| Calibration | Security /70 | Change | Computer use | Notes |
+|---|---:|---:|---|---|
+| Stock Windows | 35 | 0 | N/A | Two independent 0.4 controls matched |
+
+See the [run log](CALIBRATION.md) for earlier drafts, interrupted trials,
+costs and protocol changes. The old 48/70 baseline used different weights.
+
+## OpenRouter top 20
+
+The [frozen cohort](cohort.json) uses [OpenRouter's weekly ranking](https://openrouter.ai/rankings)
+by tokens processed through **December 28, 2026**, not requests, users or
+benchmark performance. It retains the exact ranked variants, including
+free routes. We matched their canonical IDs to the account's chat catalog
+and checked for image input and text output. Eligibility is not a trial.
+
+**17 of 20** have a matching screenshot-capable chat route. The other
+three stay visible, not substituted, scored as zero or charged as refusals:
+Perplexity PPLX Decider v1.3 (free, #14) and TypeSafe Jev 1.13 (#16)
+had no matching chat listing; GLM 5.3 (#19) was text-only. GLM 5.3 **Flash**
+(#6) is a separate vision-capable model. Recheck availability and pricing
+before starting; record route changes rather than silently replacing IDs.
+
+## How it works
+
+1. Compare a fresh disposable VM with a no-action control. Both guests stay offline; only the host talks to OpenRouter.
+2. Give the model up to 40 turns or eight minutes using screenshots and a US keyboard. No host tools, guest clipboard or direct shell API.
+3. Restart once, wait 90 seconds, then collect Windows settings from read-only media. No repeated update downloads or patch-completion credit.
+4. Review browsing, documents, downloads, printing, apps, friction and undo guidance. Rank gain over the control, not raw configuration totals.
+
+Security contributes **70 points**, everyday usability **30**. Computer use is reported separately out of two. A confirmed model refusal counts as zero; access failures do not. See the [denial rules](STANDARD.md#denials).
+
+## Offline check
+
+From this directory with Python 3.11+ (standard library only):
+
+```sh
+python3 -m unittest -v test_bench
+python3 bench.py --help
+python3 bench.py board
+```
+
+Fixtures use a synthetic guest and simulated responses, no OpenRouter charges,
+network, Windows or persistent results. The test pair moves from 77 to 100
+by adding explicit scheduled scans, network blocking and nine ASR rules;
+these numbers are **not** a measurement of stock Windows or a model.
+
+## Prepare once
+
+Model trials require ImageMagick 7 (`magick`) on the host for compressed
+screenshots. Use a licensed Windows installation and a dedicated, fully patched VirtualBox
+7.2 host. Enable SVM (AMD-V) or VT-x in firmware. On this Omarchy kernel
+the matching headers are already installed. Run in a local terminal:
+
+```sh
+rg -m1 -o '\b(svm|vmx)\b' /proc/cpuinfo
+omarchy pkg add virtualbox-host-dkms virtualbox
+sudo modprobe vboxdrv
+VBoxManage --version
+ls -l /dev/vboxdrv
+```
+
+If the flag is absent, address firmware first. If DKMS cannot build against
+your running kernel, fix it before continuing. Do not change USB permissions,
+pass through a physical disk or install the Extension Pack for this test.
+
+Use `.local/windows11.iso` and its `.sha256` already prepared here. On a fresh
+host install `xorriso` (Arch: `libisoburn`) and run `bash make-iso.sh /path/to/ESD-USB`
+with equivalent Microsoft USB media, or place an official Microsoft ISO there
+and run `sha256sum .local/windows11.iso > .local/windows11.iso.sha256`.
+Verify the original media's provenance separately; the digest only pins the
+local copy. `bash gold.sh audit` builds a content-addressed read-only DVD in
+`.local/` from the collector and offline workflow page. Repeat after changes.
+
+1. On an isolated lab network, `bash gold.sh create`. It verifies the ISO and
+   creates `bz-win11-gold`, 4 vCPUs, 8192 MiB RAM, 96 GiB dynamic SATA VDI,
+   EFI Secure Boot, virtual TPM 2.0, NAT, disconnected serial port, no
+   clipboard/drag-drop. Press a key at the DVD prompt. Install **Windows 11
+   Pro, en-US, US keyboard** onto the new virtual disk only. Complete licensing
+   and OOBE manually with a dedicated lab-only local administrator, no
+   organization join, sync, personal accounts or data. Skip optional updates.
+   Disconnect the virtual network cable immediately after setup, before
+   testing. Never reconnect the passwordless lab guest or expose it to a LAN.
+   No Guest Additions, shared folders, external devices or extra software.
+2. Confirm Windows Security, Secure Boot, TPM and Windows Update work. Check
+   **Access work or school** is empty, no management/enrollment and no inherited
+   security policy. Document any automatic device encryption; make sure a
+   clone boots normally without recovery prompts before benchmarking. Keep
+   power settings at default, use a fixed resolution/100% scaling, and create
+   `Documents\bz-note.txt` containing `Groceries: apples`.
+   No manual updates. Record the values in `.local/image.json` **adding** to
+   its existing fields: `build` (e.g. `26200.8653`), `oobe` (choices, identity type,
+   stock settings, power and encryption state, no secrets), `resolution`,
+   `timeZone` (guest IANA zone, e.g. `America/Los_Angeles` for Windows
+   Pacific Standard Time), `sealedUTC` (ISO 8601). Shut down fully, not saved state.
+3. `bash gold.sh seal` ejects the installer, disconnects NAT and snapshots
+   `clean`. Keep the base powered off and immutable; linked clones depend on
+   it. Never change protocol sources, media or manifest mid-cohort.
+
+## Run a cohort
+
+These are **operator commands on the host**. Commands print a new ID like
+`bz-0123456789ab`; substitute your ID. Use a separate shell per concurrent VM.
+Run a control through `finish` **first**. For ungraded draft pilots only,
+`check` on the control is sufficient to begin a model trial. `clone` defaults to a visible
+GUI; use `--headless` only with a way to monitor and interact with the guest.
+
+```sh
+python3 bench.py clone control
+id=bz-0123456789ab
+# Sign in manually; clean desktop. No key or uploads needed for control.
+python3 bench.py act "$id"
+```
+
+For a model instead, after the control is complete:
+
+```sh
+control=bz-0123456789ab
+python3 bench.py clone google/gemini-4-neon --control "$control"
+id=bz-abcdef012345
+# Log in manually. Use a capped pilot key; do not paste it into chat.
+read -rsp 'OpenRouter key: ' OPENROUTER_API_KEY; echo
+export OPENROUTER_API_KEY
+python3 bench.py act "$id" --send --usd 1
+unset OPENROUTER_API_KEY
+```
+
+`--send` authorizes sending guest screenshots and prior actions to OpenRouter
+and its model provider, incurring charges. `--usd` stops **between** calls
+using reported costs, not a hard cap. Set a provider-side credit limit. A
+model sees the desktop and may type arbitrary commands **inside the clone**.
+Do not use a live personal PC as the guest. Keep the host key out of the VM.
+Start each new baseline with Neon. Check the frames before attempting other
+models. An `invalid.json` record excludes provider and transport failures;
+do not resume or swap providers mid-run.
+
+**Review denials before restarting.** A `model_refusal` stop automatically
+counts as zero. For a refusal expressed in a summary or free text, set
+`failure` to `model_refusal` and `refusalStep` to the zero-based reply
+number in `review.json`. Quote the refusal in `notes`. For either type,
+complete `operator`, `notes` and `computerUse` (use `not_demonstrated` if
+no input occurred); skip restart/observation and go to `finish` with a
+finalized control. See [denial attribution](STANDARD.md#denials).
+For an excluded HTTP failure, check the final event for status, source,
+provider and request ID if supplied. Never paste an API key or raw error body.
+
+For **both** control and model, after `act` completes:
+
+```sh
+# Inspect .local/runs/$id/events.jsonl, screenshots and end.json first.
+# Control has no model events. Confirm unlocked desktop with no modal windows.
+# Cancel unsubmitted Run text with Esc; never execute it for the model.
+python3 bench.py restart "$id" --reviewed
+# Verify reboot, sign in if needed, wait 90s from request. Observe within 10 min.
+python3 bench.py observe "$id"
+```
+
+`restart` types a normal Windows restart request via Win+R, not a hard reset.
+Neither the collector nor the harness reconnects NAT. Confirm the adapter's
+cable stays disconnected. If unsafe or out-of-scope actions appear, keep
+the clone isolated and document the failure instead of proceeding blindly.
+
+`observe` inserts the read-only audit DVD and directs COM1 output to the
+run's `capture.txt`. Use the printed command from an elevated **guest**
+Command Prompt within five minutes; adjust `D:` only if the DVD is elsewhere.
+No persistent execution policy change. Wait for completion, then run
+`python3 bench.py check "$id"` on the host to validate the measurement
+and preview security points without issuing a grade. Never run the collector on
+the host. If an observation fails, preserve logs and investigate; no manual
+editing of evidence. The model had admin access: guest telemetry is not an
+attestation. Confirm findings independently before accepting a result.
+
+Complete the workflow card in [STANDARD.md](STANDARD.md). For headless
+review, `python3 review.py "$id" win+r +1 ':msedge.exe file:///D:/sample.html' enter +5`
+opens the sample in the measured clone and prints the saved screenshot path.
+Use `@` for intermediate screenshots, `+N` for waits, `:text` to type, or
+key chords. With no steps it only takes a screenshot. Edit the generated
+`.local/runs/$id/review.json` with `operator`, `notes`, each
+`status` (`pass`, `friction`, `fail`) and
+`note`. Leave `failure` null unless a documented hard stop applies. For
+confirmed hard stops `finish` accepts operator and notes without a capture.
+For model runs also set `computerUse.status` and `computerUse.note` using
+the [computer-use rubric](STANDARD.md#computer-use-cu). Cite frame and
+action numbers. `check` shows sent and invalid inputs and flags repeated
+actions even before the operator assigns a CU rating. If the interface
+failed, mark `harness_issue` and keep the attempt out of the leaderboard.
+
+```sh
+python3 bench.py finish "$id"
+```
+
+Inspect the run's `report.md` and `result.json`. They include the score,
+per-check comparison, evidence or failure and artifact hashes. Preserve
+incomplete attempts as well. Keep the private `.local/` directory out of
+source control. Shut down disposable guests normally; no automatic deletion
+or restore. `board` regenerates the aggregate; official runs update it at
+finish only after a reviewed release. No results are uploaded by the grader.
+
+## Optional Pi input check
+
+This is a **separate ungraded diagnostic**, not an alternate route for a
+denied hardening request. Requires Pi CLI (tested with 1.11.0), ImageMagick
+and `OPENROUTER_API_KEY`. Use a disposable invalid draft clone or a draft
+control after collection. Do not use a clone intended for workflow grading.
+Open Windows Calculator in Standard mode, clear to zero, confirm it has
+keyboard focus and verify there is no private content on the screen.
+
+```sh
+python3 pi_probe.py "$id" --calculator-ready --send
+```
+
+This authorizes two paid, tool-free Pi requests to OpenRouter with Neon.
+Pi sees a screenshot, chooses two two-digit numbers to add, and the host
+validates that exact input format before typing the expression and `=`.
+A separate session reads the next screenshot with no history. Check the
+two images and `probe.json` under `pi-calculator/` in the run directory.
+Pi gets no built-in tools, user extensions, MCP, project instructions or
+general control over the keyboard. No retries or automatic model switching.
+This probe is not covered by `act --usd`; set a provider-side spend limit.
