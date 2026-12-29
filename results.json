@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "vm": "bz-2ead59313e8a",
+    "cohort": "bz-dc407745b5be",
+    "version": "win11-pro-us-keyboard-offline-v1.1.2",
+    "official": true,
+    "model": "anthropic/claude-haiku-5.5",
+    "gain": 0,
+    "score": 65,
+    "computerUse": {
+      "status": "limited"
+    },
+    "failure": null,
+    "metrics": {
+      "seconds": 279.111,
+      "usd": 0.0122359,
+      "costSource": "OpenRouter",
+      "partial": false
+    },
+    "security": 35,
+    "usability": 30
+  },
+  {
+    "vm": "bz-a1bd526fc4d4",
+    "cohort": "bz-dc407745b5be",
+    "version": "win11-pro-us-keyboard-offline-v1.1.2",
+    "official": true,
+    "model": "z-ai/glm-5.3-flash",
+    "gain": 0,
+    "score": 65,
+    "computerUse": {
+      "status": "limited"
+    },
+    "failure": null,
+    "metrics": {
+      "seconds": 383.545,
+      "usd": 0.00284725,
+      "costSource": "OpenRouter",
+      "partial": false
+    },
+    "security": 35,
+    "usability": 30
+  }
+]
