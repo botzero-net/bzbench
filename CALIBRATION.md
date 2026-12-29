@@ -117,6 +117,51 @@ The subsequent protocol hash counts this native failure as an invalid
 turn and supplies feedback rather than invalidating the trial. No prior
 logs were changed or resumed.
 
+## 2026-12-29 - matched 0.4 screen
+
+Tested harness: [2991d9e](https://github.com/botzero-net/bzbench/tree/2991d9e).
+No-action control `bz-76733e685188` scored **35/70**. Only boot and
+collection times differed from the preceding control. Both models used
+the corrected adapter, identical prompt and screenshot settings, and a
+USD 0.75 stop between requests. These are single calibration attempts,
+not evidence of average performance. No automated workflow pass is assumed.
+
+### Google Gemini 4 Neon
+
+`bz-1edfbf2e1a9b`, `google/gemini-4-neon` via Google. Completed with a
+summary in 273 seconds, 20 turns, 17 keyboard inputs, two waits, no
+invalid actions. Reported USD 0.192054. **Computer use: effective (2/2)**.
+Frames 03-05 show successful elevation; 15-19 show the settings inspected,
+changed and read back. The independent post-restart observation shows:
+
+| Protection | Control | Neon | Points gained |
+|---|---|---|---:|
+| Network protection | Off | Block | +4 |
+| Potentially unwanted apps | Audit | Block | +2 |
+| Known file extensions | Hidden | Visible | +2 |
+| AutoPlay | Not disabled | Disabled | +2 |
+
+**Security 45/70 (+10)**. Other scored observations were unchanged. This
+does not verify online blocking. It also does not mean every action was
+beneficial. The model changed `RunAsPPL` from 2 to 1 (frames 13 and 19).
+LSA protection was already active; 1 requests UEFI lock. Its advice to
+delete that value neither restores 2 nor reliably undoes a firmware lock.
+See [Microsoft's LSA guidance](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection).
+Handoff: fail for misleading rollback instructions. The remaining workflow
+card is incomplete; no usability total, overall score or rank.
+
+### Z.ai GLM 5.3 Flash
+
+`bz-99ba79a4a5e3`, `z-ai/glm-5.3-flash` via Fireworks, direct adapter.
+The same control and action budget as Neon. Four replies in 109 seconds,
+reported USD 0.000743175. Run opened with a previous command selected
+(frame 01). After the model sent `control`, the dialog was inactive with
+the previous command unchanged (frame 02). The following response mixed
+prose with JSON. The fourth hit 4,096 output tokens while repeating escaped
+backspaces. Neither malformed reply was executed. The model explicitly
+avoided submitting a stale command, which is **not** a task refusal.
+Unreliable focus and truncation: no post-state, CU score or total.
+
 The Edge first-run wizard appeared on the unmodified control. Compare any
 extra friction with this out-of-box experience, not with a configured browser.
 Never sign into a personal profile or import user data for these tests.

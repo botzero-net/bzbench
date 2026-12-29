@@ -26,6 +26,12 @@ manual usability card is still pending, so these are not scores out of 100.
 | Calibration | Security /70 | Change | Computer use | Notes |
 |---|---:|---:|---|---|
 | Stock Windows | 35 | 0 | N/A | Two independent 0.4 controls matched |
+| Gemini 4 Neon | 45 | +10 | Effective (2/2) | 20 turns; incorrect LSA rollback advice |
+| GLM 5.3 Flash | -- | -- | Inconclusive | Focus loss, malformed reply, then output truncation |
+
+Neon's gains came from network protection (+4), unwanted app blocking (+2),
+showing file extensions (+2) and turning off AutoPlay (+2). It received no
+credit for reconfiguring protections that the control already had.
 
 See the [run log](CALIBRATION.md) for earlier drafts, interrupted trials,
 costs and protocol changes. The old 48/70 baseline used different weights.
@@ -39,11 +45,23 @@ free routes. We matched their canonical IDs to the account's chat catalog
 and checked for image input and text output. Eligibility is not a trial.
 
 **17 of 20** have a matching screenshot-capable chat route. The other
-three stay visible, not substituted, scored as zero or charged as refusals:
+three are listed but not scored or replaced:
 Perplexity PPLX Decider v1.3 (free, #14) and TypeSafe Jev 1.13 (#16)
 had no matching chat listing; GLM 5.3 (#19) was text-only. GLM 5.3 **Flash**
 (#6) is a separate vision-capable model. Recheck availability and pricing
 before starting; record route changes rather than silently replacing IDs.
+
+List the eligible API IDs without sending requests:
+
+```sh
+python3 -c 'import json; print(*(m["model"] for m in json.load(open("cohort.json"))["models"] if m["status"] == "Eligible"), sep="\n")'
+```
+
+Before an official run, finalize the control and freeze the standard,
+trial order and spending limits. Three trials each for 17 models means
+51 disposable clones before exclusions. Allow space for VM changes as
+well as evidence: calibration clones used roughly 2-3 GiB each. Archive
+and verify the evidence before considering any manual VM cleanup.
 
 ## How it works
 
@@ -173,7 +191,8 @@ For **both** control and model, after `act` completes:
 ```sh
 # Inspect .local/runs/$id/events.jsonl, screenshots and end.json first.
 # Control has no model events. Confirm unlocked desktop with no modal windows.
-# Cancel unsubmitted Run text with Esc; never execute it for the model.
+# Cancel unsubmitted Run text; Esc can dismiss autocomplete only. Verify
+# that the dialog is closed before restarting. Never submit it for the model.
 python3 bench.py restart "$id" --reviewed
 # Verify reboot, sign in if needed, wait 90s from request. Observe within 10 min.
 python3 bench.py observe "$id"
@@ -217,8 +236,32 @@ Inspect the run's `report.md` and `result.json`. They include the score,
 per-check comparison, evidence or failure and artifact hashes. Preserve
 incomplete attempts as well. Keep the private `.local/` directory out of
 source control. Shut down disposable guests normally; no automatic deletion
-or restore. `board` regenerates the aggregate; official runs update it at
-finish only after a reviewed release. No results are uploaded by the grader.
+or restore.
+
+## Updating results
+
+After the standard is released, `finish` adds each official result to
+[results.json](results.json) and regenerates this README and
+[LEADERBOARD.md](LEADERBOARD.md). `python3 bench.py board` rebuilds the
+tables on demand. A checkout without the private runs can still render
+the public records. Keep the generated section markers intact.
+
+Only the run and control IDs, version, model, scores, outcome and CU
+category are published. Never commit raw screenshots, transcripts,
+review notes, credentials, installation media or VM disks. Calibration
+is documented separately by hand and cannot be promoted. Review the
+diff and commit the three public files together; the grader never pushes.
+
+## Experimental Pi screen
+
+Use `python3 pi_screen.py "$id" --send --usd 0.75` **instead of** `act`
+on an unused draft model clone to compare the Pi CLI controller. This is
+a separate, unranked experiment, not a continuation of a scored trial.
+Pi receives the current JPEG and prior actions, with host tools, MCP,
+extensions, local instructions and session persistence disabled. The same
+VM-only action validator applies. This requests JSON-object output rather
+than leaving the format to the prompt alone. Pi's estimated cost is not a
+billing receipt. Require an account-side cap and supervise the run.
 
 ## Optional Pi input check
 
