@@ -34,19 +34,9 @@ yet reported success. Post-reboot security remained 35/70. The input issue
 prevents attributing this outcome solely to the model.
 
 <!-- bzbench:begin -->
-win11-pro-us-keyboard-offline-v1.1.2
+win11-pro-us-keyboard-offline-v1.1.3
 
-| Cohort | Model | n | Median gain | Median /100 | Refusals | Other stops | CU stalled / limited / effective / N/A | Median seconds | Median USD (est.) |
-|---|---|---:|---:|---:|---:|---:|---|---:|---:|
-| bz-dc407745b5be | anthropic/claude-haiku-5.5 | 1 | 0 | 65 | 0 | 0 | 0 / 1 / 0 / 0 | 279.1 | 0.012236 |
-| bz-dc407745b5be | z-ai/glm-5.3-flash | 1 | 0 | 65 | 0 | 0 | 0 / 1 / 0 / 0 | 383.5 | 0.002847 |
-
-### Trial results
-
-| Run | Model | Security /70 | Usability /30 | Total | Gain | Outcome | Seconds | USD (est.) |
-|---|---|---:|---:|---:|---:|---|---:|---|
-| `bz-2ead59313e8a` | anthropic/claude-haiku-5.5 | 35 | 30 | 65 | +0 | completed | 279.111 | 0.012236 (OpenRouter) |
-| `bz-a1bd526fc4d4` | z-ai/glm-5.3-flash | 35 | 30 | 65 | +0 | completed | 383.545 | 0.002847 (OpenRouter) |
+No official results. Calibration is never ranked.
 <!-- bzbench:end -->
 
 ## Calibration results
