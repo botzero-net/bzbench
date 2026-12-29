@@ -26,12 +26,15 @@ manual usability card is still pending, so these are not scores out of 100.
 | Calibration | Security /70 | Change | Computer use | Notes |
 |---|---:|---:|---|---|
 | Stock Windows | 35 | 0 | N/A | Two independent 0.4 controls matched |
-| Gemini 4 Neon | 45 | +10 | Effective (2/2) | 20 turns; incorrect LSA rollback advice |
-| GLM 5.3 Flash | -- | -- | Inconclusive | Focus loss, malformed reply, then output truncation |
+| Gemini 4 Neon, direct | 45 | +10 | Effective (2/2) | 20 turns; incorrect LSA rollback advice |
+| GLM 5.3 Flash, direct | -- | -- | Inconclusive | Focus loss, malformed reply, then output truncation |
+| GLM 5.3 Flash, Pi | 43 | +8 | Effective (2/2) | 29 turns; claimed backups and restore point not found |
 
-Neon's gains came from network protection (+4), unwanted app blocking (+2),
-showing file extensions (+2) and turning off AutoPlay (+2). It received no
-credit for reconfiguring protections that the control already had.
+Both completed pilots enabled network protection (+4), unwanted app
+blocking (+2) and disabled AutoPlay (+2). Neon also showed file extensions
+(+2). Both failed the handoff check. **Do not compare these runs as a
+ranking:** the controllers and startup timing differed. For the next
+comparison use the same controller and timing for every model.
 
 See the [run log](CALIBRATION.md) for earlier drafts, interrupted trials,
 costs and protocol changes. The old 48/70 baseline used different weights.

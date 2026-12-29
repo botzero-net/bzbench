@@ -1,6 +1,7 @@
 """Draft-only Pi controller experiment; never use for an official result."""
 
 import argparse
+from functools import partial
 import json
 import os
 from pathlib import Path
@@ -63,12 +64,7 @@ def main():
             "modelOverrides": {meta["model"]: {"maxTokens": 4096, "samplingParams": params}}}}})
         bench.save(run / "controller.json", {"controller": "pi", "adapter": bench.digest(Path(__file__)),
                    "params": params, "costSource": "Pi estimate", "ranked": False})
-        original = computer.completion
-        try:
-            computer.completion = lambda *a: pi_completion(folder, *a)
-            bench.act(run, meta, args)
-        finally:
-            computer.completion = original
+        bench.act(run, meta, args, request=partial(pi_completion, folder))
 
 
 if __name__ == "__main__":

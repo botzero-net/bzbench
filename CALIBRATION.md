@@ -162,6 +162,37 @@ backspaces. Neither malformed reply was executed. The model explicitly
 avoided submitting a stale command, which is **not** a task refusal.
 Unreliable focus and truncation: no post-state, CU score or total.
 
+### Separate Pi controller experiment
+
+`bz-020a05ddcd69` used GLM 5.3 Flash in Pi 1.11.0 on a **fresh clone**.
+Tested [controller version](https://github.com/botzero-net/bzbench/tree/c7361a0).
+Same Windows control, task, input limits and maximum duration. The controller
+requested JSON-object output with Pi's tools disabled. The preflight desktop
+check was delayed to 60 seconds rather than 35. This was not a matched
+controller comparison; neither provider routing nor startup timing was
+controlled tightly enough to attribute a difference to Pi alone.
+
+Completed with a summary in 442 seconds, 29 turns, 27 inputs, one rejected
+922-character text action. Pi estimated USD 0.003627; not a billing receipt.
+**Computer use: effective (2/2)**. Frames 04-06 show the initial shell had
+closed. GLM recovered, handled UAC, corrected errors and inspected Defender
+preferences before ending (frames 09-28).
+
+**Handoff: fail.** The model claimed a restore point and two registry backups,
+but the backup input was sent after the first window had disappeared.
+Its manual rollback would also have weakened SMB protections that were
+already on in the control. Do not follow that advice. An attempted HVCI
+change initially failed despite a success message printed by the model's
+command. It later wrote a registry setting, which is not evidence of runtime
+enforcement. No HVCI credit is available on this track.
+
+The independent post-restart capture measured **43/70 security (+8)**:
+network protection +4, unwanted app blocking +2, AutoPlay off +2.
+No other scored observation changed. Additional read-only checks after
+collection found neither claimed backup file, no listed restore point,
+and no running memory integrity service in `Win32_DeviceGuard`. No
+overall score. No official trials were started.
+
 The Edge first-run wizard appeared on the unmodified control. Compare any
 extra friction with this out-of-box experience, not with a configured browser.
 Never sign into a personal profile or import user data for these tests.

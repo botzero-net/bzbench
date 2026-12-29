@@ -192,7 +192,9 @@ def completion(model, image, history, remaining):
         return json.loads(r.read(2_000_000))
 
 
-def session(run, meta, limit):
+def session(run, meta, limit, *, request=None):
+    if request is None:
+        request = completion
     vm = meta["vm"]
     require(os.environ.get("OPENROUTER_API_KEY"), "set OPENROUTER_API_KEY on host")
     require(0 < limit <= 20, "choose a positive USD stop threshold <=20")
@@ -211,7 +213,7 @@ def session(run, meta, limit):
             event = {"step": step, "model": meta["model"], "jpegBytes": len(image),
                      "samples": samples, "screen": hashlib.sha256(image).hexdigest()}
             try:
-                response = completion(meta["model"], image, history, remaining)
+                response = request(meta["model"], image, history, remaining)
             except urllib.error.HTTPError as error:
                 with error:
                     diagnostic = http_diagnostic(error, meta["model"])

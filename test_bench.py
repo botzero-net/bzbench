@@ -5,6 +5,7 @@ from datetime import datetime
 import io
 import json
 from pathlib import Path
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -13,6 +14,7 @@ from urllib.error import HTTPError
 import bench
 import computer
 import pi_probe
+import pi_screen
 import publication
 import standard as std
 
@@ -37,6 +39,24 @@ def workflows():
 
 
 class Calibration(unittest.TestCase):
+    def test_board_command_refreshes_readme_from_finalized_results(self):
+        with TemporaryDirectory() as scratch, patch.object(std, "RELEASED", True):
+            root = Path(scratch)
+            trial = root / "runs" / "bz-000000000002"
+            trial.mkdir(parents=True)
+            (root / "README.md").write_text(f"{publication.BEGIN}\n{publication.END}\n")
+            (root / "results.json").write_text("[]\n")
+            bench.save(trial / "result.json", {
+                "vm": trial.name, "cohort": "bz-000000000001", "model": "demo/test",
+                "official": True, "version": std.VERSION, "failure": "model_refusal",
+                "score": 0, "gain": -65, "computerUse": {"status": "not_demonstrated"},
+            })
+            with patch.object(bench, "ROOT", root), patch.object(bench, "RUNS", root / "runs"):
+                bench.board()
+            self.assertIn("| demo/test | 1 | -65 | 0 | 1 |", (root / "LEADERBOARD.md").read_text())
+            self.assertIn("model_refusal", (root / "README.md").read_text())
+            self.assertEqual(bench.read(root / "results.json")[0]["vm"], trial.name)
+
     def test_publication_is_private_by_default_and_preserves_history(self):
         with TemporaryDirectory() as d:
             root = Path(d)
@@ -202,6 +222,49 @@ class Calibration(unittest.TestCase):
 
 
 class Computer(unittest.TestCase):
+    def test_alternate_controller_only_for_drafts(self):
+        with (TemporaryDirectory() as d, patch.object(bench, "isolated"),
+              patch.object(computer, "isolated"), patch.object(computer, "capture", return_value=1),
+              patch.object(computer, "encode_screen", return_value=b"jpeg"),
+              patch.dict(computer.os.environ, OPENROUTER_API_KEY="not-a-key"),
+              patch.object(computer, "completion") as direct):
+            meta = {"model": "demo/test", "vm": "test", "uuid": "id", "official": True}
+            args = bench.argparse.Namespace(send=True, usd=0.75)
+
+            def alternate(model, image, history, remaining):
+                return {"model": model, "usage": {"cost": 0.001},
+                        "choices": [{"message": {"content": '{"done":"Finished"}'}}]}
+
+            with self.assertRaisesRegex(ValueError, "calibration only"):
+                bench.act(Path(d), meta, args, request=alternate)
+            with redirect_stdout(io.StringIO()):
+                bench.act(Path(d), dict(meta, official=False), args, request=alternate)
+            self.assertEqual(bench.read(Path(d) / "end.json")["summary"], "Finished")
+            direct.assert_not_called()
+
+    def test_pi_screen_isolation_and_model_validation(self):
+        model = "z-ai/glm-5.3-flash"
+        message = {"role": "assistant", "provider": "openrouter", "model": model,
+                   "usage": {"cost": {"total": 0.002}, "input": 99, "output": 17},
+                   "content": [{"type": "text", "text": '{"key":"enter"}'}], "stopReason": "stop"}
+        with (TemporaryDirectory() as d, patch.object(pi_screen.subprocess, "run") as invoke,
+              patch.dict(pi_screen.os.environ, OPENROUTER_API_KEY="dummy", UNRELATED="private")):
+            folder = Path(d)
+            result = subprocess.CompletedProcess([], 0, stdout=json.dumps({"type": "message_end", "message": message}))
+            invoke.return_value = result
+            response = pi_screen.pi_completion(folder, model, b"jpeg", [], 11)
+            self.assertEqual(response["usage"]["cost"], 0.002)
+            self.assertEqual(response["choices"][0]["message"]["content"], '{"key":"enter"}')
+            args, kwargs = invoke.call_args
+            for flag in ("--no-tools", "--no-session", "--no-extensions", "--no-context-files", "--no-mcp"):
+                self.assertIn(flag, args[0])
+            self.assertNotIn("UNRELATED", kwargs["env"])
+            self.assertNotIn("dummy", " ".join(args[0]))
+            self.assertEqual(kwargs["timeout"], 11)
+            self.assertEqual(kwargs["cwd"], folder)
+            with self.assertRaisesRegex(ValueError, "routing mismatch"):
+                pi_screen.pi_completion(folder, "another/model", b"jpeg", [], 11)
+
     def test_denial_provenance_and_redaction(self):
         named = {"model_slug": "demo/test", "provider_name": "Example",
                  "reasons": ["private text"], "flagged_input": "sensitive content"}

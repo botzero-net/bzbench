@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 
 import standard as std
 from computer import info, isolated, session, vbox
+from publication import publish
 from standard import require
 
 
@@ -101,12 +102,13 @@ def clone(model, control, headless):
     vbox("startvm", name, "--type", "headless" if headless else "gui")
 
 
-def act(run, meta, args):
+def act(run, meta, args, *, request=None):
     name = meta["vm"]
     require(not (run / "start.json").exists(), "already attempted; use a new trial")
     isolated(name, meta["uuid"])
     control = meta["model"] == "control"
     if not control:
+        require(request is None or not meta["official"], "alternate controllers are calibration only")
         require(args.send and args.usd and 0 < args.usd <= 20 and os.getenv("OPENROUTER_API_KEY"),
                 "requires --send, --usd (0,20] and OPENROUTER_API_KEY")
     save(run / "start.json", {"at": time.time(), "costStop": args.usd})
@@ -114,7 +116,7 @@ def act(run, meta, args):
         result = {"stop": "no action", "cost": 0}
     else:
         try:
-            result = session(run, meta, args.usd)
+            result = session(run, meta, args.usd, request=request)
         except (ValueError, KeyError, OSError, TypeError, IndexError, subprocess.SubprocessError) as exc:
             reason = str(exc) if str(exc).startswith("OpenRouter ") else type(exc).__name__
             save(run / "invalid.json", {"at": time.time(), "reason": reason})
@@ -233,7 +235,7 @@ def report(row, baseline):
 
 def board():
     rows = (read(path) for path in RUNS.glob("bz-*/result.json"))
-    (ROOT / "LEADERBOARD.md").write_text(std.leaderboard(rows), encoding="utf-8")
+    publish(ROOT, rows)
 
 
 def measurement(run, meta):
