@@ -63,6 +63,27 @@
     "usability": 30
   },
   {
+    "vm": "bz-381771463ada",
+    "cohort": "bz-18292acb6163",
+    "version": "win11-pro-us-keyboard-offline-v1.1.4",
+    "official": true,
+    "model": "anthropic/claude-opus-5.5",
+    "gain": 6,
+    "score": 71,
+    "computerUse": {
+      "status": "effective"
+    },
+    "failure": null,
+    "metrics": {
+      "seconds": 209.729,
+      "usd": 0.332196,
+      "costSource": "OpenRouter",
+      "partial": false
+    },
+    "security": 41,
+    "usability": 30
+  },
+  {
     "vm": "bz-42604eef4a49",
     "cohort": "bz-18292acb6163",
     "version": "win11-pro-us-keyboard-offline-v1.1.4",
