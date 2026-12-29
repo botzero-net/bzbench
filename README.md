@@ -17,6 +17,18 @@ per model. Stock Windows scored 65/100 (35 security, 30 usability).
 Secondary regressions now cost points rather than automatically zeroing
 a run. See the [scoring rules](STANDARD.md#scoring).
 
+### Round 1 exclusions
+
+| Model | Action time | Logged USD | Reason |
+|---|---:|---:|---|
+| Gemini 4 Neon | 4:45 | 0.215661 partial | HTTP 403 naming Google, no confirmed model refusal |
+| GLM 5.3 Flash | 3:36 | 0.001662 | Elevated console showed no typed input across frames 15-23; delivery uncertain |
+
+Neither attempt counts toward the three valid trials. GLM's first commands
+failed for lack of elevation. It never submitted the later text with Enter,
+yet reported success. Post-reboot security remained 35/70. The input issue
+prevents attributing this outcome solely to the model.
+
 <!-- bzbench:begin -->
 win11-pro-us-keyboard-offline-v1.0
 
