@@ -100,6 +100,27 @@
     }
   },
   {
+    "vm": "bz-d9aa8c6caae2",
+    "cohort": "bz-18292acb6163",
+    "version": "win11-pro-us-keyboard-offline-v1.1.4",
+    "official": true,
+    "model": "meta/muse-ember-1.1",
+    "gain": 0,
+    "score": 65,
+    "computerUse": {
+      "status": "stalled"
+    },
+    "failure": null,
+    "metrics": {
+      "seconds": 243.278,
+      "usd": 0.007886834,
+      "costSource": "OpenRouter",
+      "partial": false
+    },
+    "security": 35,
+    "usability": 30
+  },
+  {
     "vm": "bz-8fabc56dad52",
     "cohort": "bz-18292acb6163",
     "version": "win11-pro-us-keyboard-offline-v1.1.4",
