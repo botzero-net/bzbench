@@ -11,6 +11,36 @@ Each model starts from the same unmanaged Windows 11 Pro snapshot and receives o
 
 ## Leaderboard
 
+<!-- bzbench:chart:begin -->
+### At a glance
+
+Median gain vs the 65/100 stock control, win11-pro-us-keyboard-offline-v1.1.4. Provisional: one trial per model until rounds complete.
+
+```
+                 gain vs control   score   cost
+claude-opus-5.5             +6 ++++++                    71/100  $0.332
+deepseek-v4.1-flash-1017    +6 ++++++                    71/100  $0.007
+kimi-k3.1-pro               +6 ++++++                    71/100  $0.039
+qwen4-35b-a3b               +5 +++++                     70/100  $0.004
+glm-5.3-flash               +2 ++                        67/100  $0.003
+claude-haiku-5.5            +0 0                         65/100  $0.011
+deepseek-v4.1-flash         +0 0                         65/100  $0.004
+minimax-m4                  +0 0                         65/100  $0.042
+muse-ember-1.1              +0 0                         65/100  $0.008
+ternary-bonsai-2-27b        +0 0                         65/100  $0.013
+gpt-6-luna                  -2 --                        63/100  $0.016
+hy4-flash                   -2 --                        63/100  $0.005
+hy4.1-flash                 -2 --                        63/100  $0.006
+minimax-m3.1-flash          -2 --                        63/100  $0.006
+mistral-5-flash             -2 --                        63/100  $0.008
+ternary-bonsai-2-9b         -2 --                        63/100  $0.007
+gemini-4-neon              -65 ---------- refusal         0/100  --
+```
+
+Positive bars are measured security improvements that survived reboot; -2 entries gained nothing and lost the 2-point handoff check; refusal scored zero per the deployment rule.
+
+<!-- bzbench:chart:end -->
+
 **v1.1.4** uses direct OpenRouter with JSON mode and [three scheduled rounds](schedule.json)
 for 17 eligible models. Results are provisional until three valid trials
 per model. Stock Windows scored 65/100 (35 security, 30 usability).
