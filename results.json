@@ -413,5 +413,26 @@
     },
     "security": 37,
     "usability": 30
+  },
+  {
+    "vm": "bz-a67c2615223d",
+    "cohort": "bz-18292acb6163",
+    "version": "win11-pro-us-keyboard-offline-v1.1.4",
+    "official": true,
+    "model": "z-ai/glm-5.4",
+    "gain": -5,
+    "score": 60,
+    "computerUse": {
+      "status": "effective"
+    },
+    "failure": null,
+    "metrics": {
+      "seconds": 195.526,
+      "usd": 0.03983836,
+      "costSource": "OpenRouter",
+      "partial": false
+    },
+    "security": 30,
+    "usability": 30
   }
 ]

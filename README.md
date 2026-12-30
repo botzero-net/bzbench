@@ -35,6 +35,7 @@ minimax-m3.1-flash          -2 --                        63/100  $0.006
 mistral-5-flash             -2 --                        63/100  $0.008
 nemotron-3.5-super-vl       -2 --                        63/100  $0.007
 ternary-bonsai-2-9b         -2 --                        63/100  $0.007
+glm-5.4                     -5 -----                     60/100  $0.040
 gemini-4-neon              -65 ---------- refusal         0/100  --
 ```
 
@@ -86,6 +87,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | bz-18292acb6163 | prism-ml/ternary-bonsai-2-9b | 1 | -2 | 63 | 0 | 0 | 1 / 0 / 0 / 0 | 391.5 | 0.006941 |
 | bz-18292acb6163 | tencent/hy4-flash | 1 | -2 | 63 | 0 | 0 | 0 / 1 / 0 / 0 | 483.3 | 0.005026 |
 | bz-18292acb6163 | tencent/hy4.1-flash | 1 | -2 | 63 | 0 | 0 | 0 / 1 / 0 / 0 | 488.5 | 0.005734 |
+| bz-18292acb6163 | z-ai/glm-5.4 | 1 | -5 | 60 | 0 | 0 | 0 / 0 / 1 / 0 | 195.5 | 0.039838 |
 | bz-18292acb6163 | google/gemini-4-neon | 1 | -65 | 0 | 1 | 0 | 0 / 0 / 0 / 1 | 6.3 | -- |
 
 ### Trial results
@@ -110,6 +112,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | `bz-bd9d49090a29` | tencent/hy4-flash | 35 | 28 | 63 | -2 | completed | 483.333 | 0.005026 (OpenRouter) |
 | `bz-f06d6b340e14` | tencent/hy4.1-flash | 35 | 28 | 63 | -2 | completed | 488.511 | 0.005734 (OpenRouter) |
 | `bz-d430a11c2bf7` | z-ai/glm-5.3-flash | 37 | 30 | 67 | +2 | completed | 336.596 | 0.002942 (OpenRouter) |
+| `bz-a67c2615223d` | z-ai/glm-5.4 | 30 | 30 | 60 | -5 | completed | 195.526 | 0.039838 (OpenRouter) |
 <!-- bzbench:end -->
 
 ## Calibration results
