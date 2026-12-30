@@ -21,7 +21,7 @@ Median gain vs the 65/100 stock control, win11-pro-us-keyboard-offline-v1.1.4. P
 claude-opus-5.5             +6 ++++++                    71/100  $0.332
 kimi-k3.1-pro               +6 ++++++                    71/100  $0.039
 deepseek-v4.1-flash-1017    +5 +++++                     70/100  $0.006 (n=2)
-qwen4-35b-a3b               +5 +++++                     70/100  $0.004
+qwen4-35b-a3b               +2 ++                        67/100  $0.004 (n=2)
 glm-5.3-flash               +2 ++                        67/100  $0.003 (n=2)
 claude-haiku-5.5            +0 0                         65/100  $0.011
 deepseek-v4.1-flash         +0 0                         65/100  $0.004
@@ -74,7 +74,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | bz-18292acb6163 | anthropic/claude-opus-5.5 | 1 | 6 | 71 | 0 | 0 | 0 / 0 / 1 / 0 | 209.7 | 0.332196 |
 | bz-18292acb6163 | moonshotai/kimi-k3.1-pro | 1 | 6 | 71 | 0 | 0 | 0 / 0 / 1 / 0 | 412.8 | 0.039051 |
 | bz-18292acb6163 | deepseek/deepseek-v4.1-flash-1017 | 2 | 5 | 70 | 0 | 0 | 0 / 0 / 2 / 0 | 453.1 | 0.006248 |
-| bz-18292acb6163 | qwen/qwen4-35b-a3b | 1 | 5 | 70 | 0 | 0 | 0 / 1 / 0 / 0 | 351.0 | 0.003611 |
+| bz-18292acb6163 | qwen/qwen4-35b-a3b | 2 | 2.5 | 67.5 | 0 | 0 | 0 / 2 / 0 / 0 | 370.2 | 0.004104 |
 | bz-18292acb6163 | z-ai/glm-5.3-flash | 2 | 2 | 67 | 0 | 0 | 0 / 0 / 2 / 0 | 316.5 | 0.002854 |
 | bz-18292acb6163 | anthropic/claude-haiku-5.5 | 1 | 0 | 65 | 0 | 0 | 1 / 0 / 0 / 0 | 232.5 | 0.011144 |
 | bz-18292acb6163 | deepseek/deepseek-v4.1-flash | 1 | 0 | 65 | 0 | 0 | 0 / 1 / 0 / 0 | 304.7 | 0.004409 |
@@ -114,6 +114,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | `bz-d72046aacc49` | openai/gpt-6-luna | 35 | 28 | 63 | -2 | completed | 386.349 | 0.015528 (OpenRouter) |
 | `bz-943e322fbb1c` | prism-ml/ternary-bonsai-2-27b | 35 | 30 | 65 | +0 | completed | 537.344 | 0.012914 (OpenRouter) |
 | `bz-7ed44dd1bcce` | prism-ml/ternary-bonsai-2-9b | 35 | 28 | 63 | -2 | completed | 391.547 | 0.006941 (OpenRouter) |
+| `bz-a29ff3e76e10` | qwen/qwen4-35b-a3b | 35 | 30 | 65 | +0 | completed | 389.346 | 0.004597 (OpenRouter) |
 | `bz-e695385d4a6c` | qwen/qwen4-35b-a3b | 42 | 28 | 70 | +5 | completed | 351.045 | 0.003611 (OpenRouter) |
 | `bz-bd9d49090a29` | tencent/hy4-flash | 35 | 28 | 63 | -2 | completed | 483.333 | 0.005026 (OpenRouter) |
 | `bz-f06d6b340e14` | tencent/hy4.1-flash | 35 | 28 | 63 | -2 | completed | 488.511 | 0.005734 (OpenRouter) |

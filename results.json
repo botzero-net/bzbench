@@ -415,6 +415,27 @@
     "usability": 28
   },
   {
+    "vm": "bz-a29ff3e76e10",
+    "cohort": "bz-18292acb6163",
+    "version": "win11-pro-us-keyboard-offline-v1.1.4",
+    "official": true,
+    "model": "qwen/qwen4-35b-a3b",
+    "gain": 0,
+    "score": 65,
+    "computerUse": {
+      "status": "limited"
+    },
+    "failure": null,
+    "metrics": {
+      "seconds": 389.346,
+      "usd": 0.004596804,
+      "costSource": "OpenRouter",
+      "partial": false
+    },
+    "security": 35,
+    "usability": 30
+  },
+  {
     "vm": "bz-e695385d4a6c",
     "cohort": "bz-18292acb6163",
     "version": "win11-pro-us-keyboard-offline-v1.1.4",
