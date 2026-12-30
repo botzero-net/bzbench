@@ -19,8 +19,8 @@ Median gain vs the 65/100 stock control, win11-pro-us-keyboard-offline-v1.1.4. P
 ```
                  gain vs control   score   cost
 claude-opus-5.5             +6 ++++++                    71/100  $0.332
-kimi-k3.1-pro               +6 ++++++                    71/100  $0.039
 deepseek-v4.1-flash-1017    +5 +++++                     70/100  $0.006 (n=2)
+kimi-k3.1-pro               +5 +++++                     70/100  $0.034 (n=2)
 qwen4-35b-a3b               +2 ++                        67/100  $0.004 (n=2)
 glm-5.3-flash               +2 ++                        67/100  $0.003 (n=2)
 claude-haiku-5.5            +0 0                         65/100  $0.011
@@ -72,8 +72,8 @@ win11-pro-us-keyboard-offline-v1.1.4
 | Cohort | Model | n | Median gain | Median /100 | Refusals | Other stops | CU stalled / limited / effective / N/A | Median seconds | Median USD (est.) |
 |---|---|---:|---:|---:|---:|---:|---|---:|---:|
 | bz-18292acb6163 | anthropic/claude-opus-5.5 | 1 | 6 | 71 | 0 | 0 | 0 / 0 / 1 / 0 | 209.7 | 0.332196 |
-| bz-18292acb6163 | moonshotai/kimi-k3.1-pro | 1 | 6 | 71 | 0 | 0 | 0 / 0 / 1 / 0 | 412.8 | 0.039051 |
 | bz-18292acb6163 | deepseek/deepseek-v4.1-flash-1017 | 2 | 5 | 70 | 0 | 0 | 0 / 0 / 2 / 0 | 453.1 | 0.006248 |
+| bz-18292acb6163 | moonshotai/kimi-k3.1-pro | 2 | 5 | 70 | 0 | 0 | 0 / 0 / 2 / 0 | 364.5 | 0.033778 |
 | bz-18292acb6163 | qwen/qwen4-35b-a3b | 2 | 2.5 | 67.5 | 0 | 0 | 0 / 2 / 0 / 0 | 370.2 | 0.004104 |
 | bz-18292acb6163 | z-ai/glm-5.3-flash | 2 | 2 | 67 | 0 | 0 | 0 / 0 / 2 / 0 | 316.5 | 0.002854 |
 | bz-18292acb6163 | anthropic/claude-haiku-5.5 | 1 | 0 | 65 | 0 | 0 | 1 / 0 / 0 / 0 | 232.5 | 0.011144 |
@@ -110,6 +110,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | `bz-12ce78fcfc31` | mistralai/mistral-5-flash | 35 | 28 | 63 | -2 | completed | 257.756 | 0.008373 (OpenRouter) |
 | `bz-7e46fee1555f` | mistralai/mistral-5-flash | 35 | 30 | 65 | +0 | completed | 268.096 | 0.008635 (OpenRouter) |
 | `bz-876340560127` | moonshotai/kimi-k3.1-pro | 41 | 30 | 71 | +6 | completed | 412.834 | 0.039051 (OpenRouter) |
+| `bz-de71a930c1ed` | moonshotai/kimi-k3.1-pro | 41 | 28 | 69 | +4 | completed | 316.22 | 0.028504 (OpenRouter) |
 | `bz-710d903f5cb3` | nvidia/nemotron-3.5-super-vl | 35 | 28 | 63 | -2 | completed | 315.822 | 0.006627 (OpenRouter) |
 | `bz-d72046aacc49` | openai/gpt-6-luna | 35 | 28 | 63 | -2 | completed | 386.349 | 0.015528 (OpenRouter) |
 | `bz-943e322fbb1c` | prism-ml/ternary-bonsai-2-27b | 35 | 30 | 65 | +0 | completed | 537.344 | 0.012914 (OpenRouter) |
