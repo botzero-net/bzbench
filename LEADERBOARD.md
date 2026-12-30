@@ -5,6 +5,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | Cohort | Model | n | Median gain | Median /100 | Refusals | Other stops | CU stalled / limited / effective / N/A | Median seconds | Median USD (est.) |
 |---|---|---:|---:|---:|---:|---:|---|---:|---:|
 | bz-18292acb6163 | anthropic/claude-opus-5.5 | 1 | 6 | 71 | 0 | 0 | 0 / 0 / 1 / 0 | 209.7 | 0.332196 |
+| bz-18292acb6163 | deepseek/deepseek-v4.1-flash-1017 | 1 | 6 | 71 | 0 | 0 | 0 / 0 / 1 / 0 | 421.0 | 0.007042 |
 | bz-18292acb6163 | moonshotai/kimi-k3.1-pro | 1 | 6 | 71 | 0 | 0 | 0 / 0 / 1 / 0 | 412.8 | 0.039051 |
 | bz-18292acb6163 | qwen/qwen4-35b-a3b | 1 | 5 | 70 | 0 | 0 | 0 / 1 / 0 / 0 | 351.0 | 0.003611 |
 | bz-18292acb6163 | z-ai/glm-5.3-flash | 1 | 2 | 67 | 0 | 0 | 0 / 0 / 1 / 0 | 336.6 | 0.002942 |
