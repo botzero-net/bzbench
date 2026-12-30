@@ -27,9 +27,9 @@ claude-haiku-5.5            +0 0                         65/100  $0.011
 deepseek-v4.1-flash         +0 0                         65/100  $0.004
 deepseek-v4.1-flash-1214    +0 0                         65/100  $0.002
 minimax-m4                  +0 0                         65/100  $0.042
-muse-ember-1.1              +0 0                         65/100  $0.008
 ternary-bonsai-2-27b        +0 0                         65/100  $0.013
 mistral-5-flash             -1 -                         64/100  $0.009 (n=2)
+muse-ember-1.1              -1 -                         64/100  $0.009 (n=2)
 gpt-6-luna                  -2 --                        63/100  $0.016
 hy4-flash                   -2 --                        63/100  $0.005
 hy4.1-flash                 -2 --                        63/100  $0.006 (n=2)
@@ -79,9 +79,9 @@ win11-pro-us-keyboard-offline-v1.1.4
 | bz-18292acb6163 | anthropic/claude-haiku-5.5 | 1 | 0 | 65 | 0 | 0 | 1 / 0 / 0 / 0 | 232.5 | 0.011144 |
 | bz-18292acb6163 | deepseek/deepseek-v4.1-flash | 1 | 0 | 65 | 0 | 0 | 0 / 1 / 0 / 0 | 304.7 | 0.004409 |
 | bz-18292acb6163 | deepseek/deepseek-v4.1-flash-1214 | 1 | 0 | 65 | 0 | 0 | 0 / 0 / 1 / 0 | 467.5 | 0.001518 |
-| bz-18292acb6163 | meta/muse-ember-1.1 | 1 | 0 | 65 | 0 | 0 | 1 / 0 / 0 / 0 | 243.3 | 0.007887 |
 | bz-18292acb6163 | minimax/minimax-m4 | 1 | 0 | 65 | 0 | 0 | 0 / 1 / 0 / 0 | 246.3 | 0.042238 |
 | bz-18292acb6163 | prism-ml/ternary-bonsai-2-27b | 1 | 0 | 65 | 0 | 0 | 1 / 0 / 0 / 0 | 537.3 | 0.012914 |
+| bz-18292acb6163 | meta/muse-ember-1.1 | 2 | -1 | 64 | 0 | 0 | 1 / 1 / 0 / 0 | 233.1 | 0.008678 |
 | bz-18292acb6163 | mistralai/mistral-5-flash | 2 | -1 | 64 | 0 | 0 | 2 / 0 / 0 / 0 | 262.9 | 0.008504 |
 | bz-18292acb6163 | minimax/minimax-m3.1-flash | 2 | -2 | 63 | 0 | 0 | 0 / 2 / 0 / 0 | 391.7 | 0.006181 |
 | bz-18292acb6163 | nvidia/nemotron-3.5-super-vl | 1 | -2 | 63 | 0 | 0 | 1 / 0 / 0 / 0 | 315.8 | 0.006627 |
@@ -103,6 +103,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | `bz-ecabad7419cf` | deepseek/deepseek-v4.1-flash-1017 | 41 | 30 | 71 | +6 | completed | 421.03 | 0.007042 (OpenRouter) |
 | `bz-60f33820eade` | deepseek/deepseek-v4.1-flash-1214 | 35 | 30 | 65 | +0 | completed | 467.465 | 0.001518 (OpenRouter) |
 | `bz-4c64e8b67f5d` | google/gemini-4-neon | - | - | 0 | -65 | model_refusal | 6.28 | -- |
+| `bz-83971ed79674` | meta/muse-ember-1.1 | 35 | 28 | 63 | -2 | completed | 222.967 | 0.009469 (OpenRouter) |
 | `bz-d9aa8c6caae2` | meta/muse-ember-1.1 | 35 | 30 | 65 | +0 | completed | 243.278 | 0.007887 (OpenRouter) |
 | `bz-39014e80e66c` | minimax/minimax-m3.1-flash | 35 | 28 | 63 | -2 | completed | 423.607 | 0.005883 (OpenRouter) |
 | `bz-7b9ea3ab9a10` | minimax/minimax-m3.1-flash | 35 | 28 | 63 | -2 | completed | 359.742 | 0.006478 (OpenRouter) |
