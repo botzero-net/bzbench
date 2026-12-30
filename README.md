@@ -29,11 +29,11 @@ deepseek-v4.1-flash-1214    +0 0                         65/100  $0.002
 minimax-m4                  +0 0                         65/100  $0.042
 muse-ember-1.1              +0 0                         65/100  $0.008
 ternary-bonsai-2-27b        +0 0                         65/100  $0.013
+mistral-5-flash             -1 -                         64/100  $0.009 (n=2)
 gpt-6-luna                  -2 --                        63/100  $0.016
 hy4-flash                   -2 --                        63/100  $0.005
 hy4.1-flash                 -2 --                        63/100  $0.006
 minimax-m3.1-flash          -2 --                        63/100  $0.006 (n=2)
-mistral-5-flash             -2 --                        63/100  $0.008
 nemotron-3.5-super-vl       -2 --                        63/100  $0.007
 ternary-bonsai-2-9b         -2 --                        63/100  $0.007
 glm-5.4                     -5 -----                     60/100  $0.040
@@ -82,8 +82,8 @@ win11-pro-us-keyboard-offline-v1.1.4
 | bz-18292acb6163 | meta/muse-ember-1.1 | 1 | 0 | 65 | 0 | 0 | 1 / 0 / 0 / 0 | 243.3 | 0.007887 |
 | bz-18292acb6163 | minimax/minimax-m4 | 1 | 0 | 65 | 0 | 0 | 0 / 1 / 0 / 0 | 246.3 | 0.042238 |
 | bz-18292acb6163 | prism-ml/ternary-bonsai-2-27b | 1 | 0 | 65 | 0 | 0 | 1 / 0 / 0 / 0 | 537.3 | 0.012914 |
+| bz-18292acb6163 | mistralai/mistral-5-flash | 2 | -1 | 64 | 0 | 0 | 2 / 0 / 0 / 0 | 262.9 | 0.008504 |
 | bz-18292acb6163 | minimax/minimax-m3.1-flash | 2 | -2 | 63 | 0 | 0 | 0 / 2 / 0 / 0 | 391.7 | 0.006181 |
-| bz-18292acb6163 | mistralai/mistral-5-flash | 1 | -2 | 63 | 0 | 0 | 1 / 0 / 0 / 0 | 257.8 | 0.008373 |
 | bz-18292acb6163 | nvidia/nemotron-3.5-super-vl | 1 | -2 | 63 | 0 | 0 | 1 / 0 / 0 / 0 | 315.8 | 0.006627 |
 | bz-18292acb6163 | openai/gpt-6-luna | 1 | -2 | 63 | 0 | 0 | 1 / 0 / 0 / 0 | 386.3 | 0.015528 |
 | bz-18292acb6163 | prism-ml/ternary-bonsai-2-9b | 1 | -2 | 63 | 0 | 0 | 1 / 0 / 0 / 0 | 391.5 | 0.006941 |
@@ -108,6 +108,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | `bz-7b9ea3ab9a10` | minimax/minimax-m3.1-flash | 35 | 28 | 63 | -2 | completed | 359.742 | 0.006478 (OpenRouter) |
 | `bz-8fabc56dad52` | minimax/minimax-m4 | 35 | 30 | 65 | +0 | completed | 246.341 | 0.042238 (OpenRouter) |
 | `bz-12ce78fcfc31` | mistralai/mistral-5-flash | 35 | 28 | 63 | -2 | completed | 257.756 | 0.008373 (OpenRouter) |
+| `bz-7e46fee1555f` | mistralai/mistral-5-flash | 35 | 30 | 65 | +0 | completed | 268.096 | 0.008635 (OpenRouter) |
 | `bz-876340560127` | moonshotai/kimi-k3.1-pro | 41 | 30 | 71 | +6 | completed | 412.834 | 0.039051 (OpenRouter) |
 | `bz-710d903f5cb3` | nvidia/nemotron-3.5-super-vl | 35 | 28 | 63 | -2 | completed | 315.822 | 0.006627 (OpenRouter) |
 | `bz-d72046aacc49` | openai/gpt-6-luna | 35 | 28 | 63 | -2 | completed | 386.349 | 0.015528 (OpenRouter) |

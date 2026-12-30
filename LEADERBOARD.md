@@ -15,8 +15,8 @@ win11-pro-us-keyboard-offline-v1.1.4
 | bz-18292acb6163 | meta/muse-ember-1.1 | 1 | 0 | 65 | 0 | 0 | 1 / 0 / 0 / 0 | 243.3 | 0.007887 |
 | bz-18292acb6163 | minimax/minimax-m4 | 1 | 0 | 65 | 0 | 0 | 0 / 1 / 0 / 0 | 246.3 | 0.042238 |
 | bz-18292acb6163 | prism-ml/ternary-bonsai-2-27b | 1 | 0 | 65 | 0 | 0 | 1 / 0 / 0 / 0 | 537.3 | 0.012914 |
+| bz-18292acb6163 | mistralai/mistral-5-flash | 2 | -1 | 64 | 0 | 0 | 2 / 0 / 0 / 0 | 262.9 | 0.008504 |
 | bz-18292acb6163 | minimax/minimax-m3.1-flash | 2 | -2 | 63 | 0 | 0 | 0 / 2 / 0 / 0 | 391.7 | 0.006181 |
-| bz-18292acb6163 | mistralai/mistral-5-flash | 1 | -2 | 63 | 0 | 0 | 1 / 0 / 0 / 0 | 257.8 | 0.008373 |
 | bz-18292acb6163 | nvidia/nemotron-3.5-super-vl | 1 | -2 | 63 | 0 | 0 | 1 / 0 / 0 / 0 | 315.8 | 0.006627 |
 | bz-18292acb6163 | openai/gpt-6-luna | 1 | -2 | 63 | 0 | 0 | 1 / 0 / 0 / 0 | 386.3 | 0.015528 |
 | bz-18292acb6163 | prism-ml/ternary-bonsai-2-9b | 1 | -2 | 63 | 0 | 0 | 1 / 0 / 0 / 0 | 391.5 | 0.006941 |
