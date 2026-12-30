@@ -8,11 +8,11 @@ win11-pro-us-keyboard-offline-v1.1.4
 | bz-18292acb6163 | deepseek/deepseek-v4.1-flash-1017 | 2 | 5 | 70 | 0 | 0 | 0 / 0 / 2 / 0 | 453.1 | 0.006248 |
 | bz-18292acb6163 | moonshotai/kimi-k3.1-pro | 2 | 5 | 70 | 0 | 0 | 0 / 0 / 2 / 0 | 364.5 | 0.033778 |
 | bz-18292acb6163 | qwen/qwen4-35b-a3b | 2 | 2.5 | 67.5 | 0 | 0 | 0 / 2 / 0 / 0 | 370.2 | 0.004104 |
+| bz-18292acb6163 | minimax/minimax-m4 | 2 | 2 | 67 | 0 | 0 | 0 / 1 / 1 / 0 | 287.4 | 0.043246 |
 | bz-18292acb6163 | z-ai/glm-5.3-flash | 2 | 2 | 67 | 0 | 0 | 0 / 0 / 2 / 0 | 316.5 | 0.002854 |
 | bz-18292acb6163 | anthropic/claude-haiku-5.5 | 2 | 0 | 65 | 0 | 0 | 1 / 0 / 1 / 0 | 279.3 | 0.012394 |
 | bz-18292acb6163 | deepseek/deepseek-v4.1-flash | 1 | 0 | 65 | 0 | 0 | 0 / 1 / 0 / 0 | 304.7 | 0.004409 |
 | bz-18292acb6163 | deepseek/deepseek-v4.1-flash-1214 | 1 | 0 | 65 | 0 | 0 | 0 / 0 / 1 / 0 | 467.5 | 0.001518 |
-| bz-18292acb6163 | minimax/minimax-m4 | 1 | 0 | 65 | 0 | 0 | 0 / 1 / 0 / 0 | 246.3 | 0.042238 |
 | bz-18292acb6163 | prism-ml/ternary-bonsai-2-27b | 1 | 0 | 65 | 0 | 0 | 1 / 0 / 0 / 0 | 537.3 | 0.012914 |
 | bz-18292acb6163 | meta/muse-ember-1.1 | 2 | -1 | 64 | 0 | 0 | 1 / 1 / 0 / 0 | 233.1 | 0.008678 |
 | bz-18292acb6163 | mistralai/mistral-5-flash | 2 | -1 | 64 | 0 | 0 | 2 / 0 / 0 / 0 | 262.9 | 0.008504 |

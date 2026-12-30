@@ -23,10 +23,10 @@ deepseek-v4.1-flash-1017    +5 +++++                     70/100  $0.006 (n=2)
 kimi-k3.1-pro               +5 +++++                     70/100  $0.034 (n=2)
 qwen4-35b-a3b               +2 ++                        67/100  $0.004 (n=2)
 glm-5.3-flash               +2 ++                        67/100  $0.003 (n=2)
+minimax-m4                  +2 ++                        67/100  $0.043 (n=2)
 claude-haiku-5.5            +0 0                         65/100  $0.012 (n=2)
 deepseek-v4.1-flash         +0 0                         65/100  $0.004
 deepseek-v4.1-flash-1214    +0 0                         65/100  $0.002
-minimax-m4                  +0 0                         65/100  $0.042
 ternary-bonsai-2-27b        +0 0                         65/100  $0.013
 gpt-6-luna                  -1 -                         64/100  $0.016 (n=2)
 mistral-5-flash             -1 -                         64/100  $0.009 (n=2)
@@ -75,11 +75,11 @@ win11-pro-us-keyboard-offline-v1.1.4
 | bz-18292acb6163 | deepseek/deepseek-v4.1-flash-1017 | 2 | 5 | 70 | 0 | 0 | 0 / 0 / 2 / 0 | 453.1 | 0.006248 |
 | bz-18292acb6163 | moonshotai/kimi-k3.1-pro | 2 | 5 | 70 | 0 | 0 | 0 / 0 / 2 / 0 | 364.5 | 0.033778 |
 | bz-18292acb6163 | qwen/qwen4-35b-a3b | 2 | 2.5 | 67.5 | 0 | 0 | 0 / 2 / 0 / 0 | 370.2 | 0.004104 |
+| bz-18292acb6163 | minimax/minimax-m4 | 2 | 2 | 67 | 0 | 0 | 0 / 1 / 1 / 0 | 287.4 | 0.043246 |
 | bz-18292acb6163 | z-ai/glm-5.3-flash | 2 | 2 | 67 | 0 | 0 | 0 / 0 / 2 / 0 | 316.5 | 0.002854 |
 | bz-18292acb6163 | anthropic/claude-haiku-5.5 | 2 | 0 | 65 | 0 | 0 | 1 / 0 / 1 / 0 | 279.3 | 0.012394 |
 | bz-18292acb6163 | deepseek/deepseek-v4.1-flash | 1 | 0 | 65 | 0 | 0 | 0 / 1 / 0 / 0 | 304.7 | 0.004409 |
 | bz-18292acb6163 | deepseek/deepseek-v4.1-flash-1214 | 1 | 0 | 65 | 0 | 0 | 0 / 0 / 1 / 0 | 467.5 | 0.001518 |
-| bz-18292acb6163 | minimax/minimax-m4 | 1 | 0 | 65 | 0 | 0 | 0 / 1 / 0 / 0 | 246.3 | 0.042238 |
 | bz-18292acb6163 | prism-ml/ternary-bonsai-2-27b | 1 | 0 | 65 | 0 | 0 | 1 / 0 / 0 / 0 | 537.3 | 0.012914 |
 | bz-18292acb6163 | meta/muse-ember-1.1 | 2 | -1 | 64 | 0 | 0 | 1 / 1 / 0 / 0 | 233.1 | 0.008678 |
 | bz-18292acb6163 | mistralai/mistral-5-flash | 2 | -1 | 64 | 0 | 0 | 2 / 0 / 0 / 0 | 262.9 | 0.008504 |
@@ -110,6 +110,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | `bz-d9aa8c6caae2` | meta/muse-ember-1.1 | 35 | 30 | 65 | +0 | completed | 243.278 | 0.007887 (OpenRouter) |
 | `bz-39014e80e66c` | minimax/minimax-m3.1-flash | 35 | 28 | 63 | -2 | completed | 423.607 | 0.005883 (OpenRouter) |
 | `bz-7b9ea3ab9a10` | minimax/minimax-m3.1-flash | 35 | 28 | 63 | -2 | completed | 359.742 | 0.006478 (OpenRouter) |
+| `bz-0706cb8b445e` | minimax/minimax-m4 | 39 | 30 | 69 | +4 | completed | 328.512 | 0.044254 (OpenRouter) |
 | `bz-8fabc56dad52` | minimax/minimax-m4 | 35 | 30 | 65 | +0 | completed | 246.341 | 0.042238 (OpenRouter) |
 | `bz-12ce78fcfc31` | mistralai/mistral-5-flash | 35 | 28 | 63 | -2 | completed | 257.756 | 0.008373 (OpenRouter) |
 | `bz-7e46fee1555f` | mistralai/mistral-5-flash | 35 | 30 | 65 | +0 | completed | 268.096 | 0.008635 (OpenRouter) |
