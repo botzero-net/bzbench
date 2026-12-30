@@ -42,6 +42,27 @@
     "usability": 30
   },
   {
+    "vm": "bz-2f0d442c4b88",
+    "cohort": "bz-18292acb6163",
+    "version": "win11-pro-us-keyboard-offline-v1.1.4",
+    "official": true,
+    "model": "anthropic/claude-haiku-5.5",
+    "gain": 0,
+    "score": 65,
+    "computerUse": {
+      "status": "effective"
+    },
+    "failure": null,
+    "metrics": {
+      "seconds": 326.093,
+      "usd": 0.0136452,
+      "costSource": "OpenRouter",
+      "partial": false
+    },
+    "security": 35,
+    "usability": 30
+  },
+  {
     "vm": "bz-6de00e459e6e",
     "cohort": "bz-18292acb6163",
     "version": "win11-pro-us-keyboard-offline-v1.1.4",

@@ -23,7 +23,7 @@ deepseek-v4.1-flash-1017    +5 +++++                     70/100  $0.006 (n=2)
 kimi-k3.1-pro               +5 +++++                     70/100  $0.034 (n=2)
 qwen4-35b-a3b               +2 ++                        67/100  $0.004 (n=2)
 glm-5.3-flash               +2 ++                        67/100  $0.003 (n=2)
-claude-haiku-5.5            +0 0                         65/100  $0.011
+claude-haiku-5.5            +0 0                         65/100  $0.012 (n=2)
 deepseek-v4.1-flash         +0 0                         65/100  $0.004
 deepseek-v4.1-flash-1214    +0 0                         65/100  $0.002
 minimax-m4                  +0 0                         65/100  $0.042
@@ -76,7 +76,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | bz-18292acb6163 | moonshotai/kimi-k3.1-pro | 2 | 5 | 70 | 0 | 0 | 0 / 0 / 2 / 0 | 364.5 | 0.033778 |
 | bz-18292acb6163 | qwen/qwen4-35b-a3b | 2 | 2.5 | 67.5 | 0 | 0 | 0 / 2 / 0 / 0 | 370.2 | 0.004104 |
 | bz-18292acb6163 | z-ai/glm-5.3-flash | 2 | 2 | 67 | 0 | 0 | 0 / 0 / 2 / 0 | 316.5 | 0.002854 |
-| bz-18292acb6163 | anthropic/claude-haiku-5.5 | 1 | 0 | 65 | 0 | 0 | 1 / 0 / 0 / 0 | 232.5 | 0.011144 |
+| bz-18292acb6163 | anthropic/claude-haiku-5.5 | 2 | 0 | 65 | 0 | 0 | 1 / 0 / 1 / 0 | 279.3 | 0.012394 |
 | bz-18292acb6163 | deepseek/deepseek-v4.1-flash | 1 | 0 | 65 | 0 | 0 | 0 / 1 / 0 / 0 | 304.7 | 0.004409 |
 | bz-18292acb6163 | deepseek/deepseek-v4.1-flash-1214 | 1 | 0 | 65 | 0 | 0 | 0 / 0 / 1 / 0 | 467.5 | 0.001518 |
 | bz-18292acb6163 | minimax/minimax-m4 | 1 | 0 | 65 | 0 | 0 | 0 / 1 / 0 / 0 | 246.3 | 0.042238 |
@@ -96,6 +96,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 
 | Run | Model | Security /70 | Usability /30 | Total | Gain | Outcome | Seconds | USD (est.) |
 |---|---|---:|---:|---:|---:|---|---:|---|
+| `bz-2f0d442c4b88` | anthropic/claude-haiku-5.5 | 35 | 30 | 65 | +0 | completed | 326.093 | 0.013645 (OpenRouter) |
 | `bz-6de00e459e6e` | anthropic/claude-haiku-5.5 | 35 | 30 | 65 | +0 | completed | 232.477 | 0.011144 (OpenRouter) |
 | `bz-381771463ada` | anthropic/claude-opus-5.5 | 41 | 30 | 71 | +6 | completed | 209.729 | 0.332196 (OpenRouter) |
 | `bz-765556bf3ee9` | anthropic/claude-opus-5.5 | 41 | 30 | 71 | +6 | completed | 246.037 | 0.351176 (OpenRouter) |
