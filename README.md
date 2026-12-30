@@ -19,8 +19,8 @@ Median gain vs the 65/100 stock control, win11-pro-us-keyboard-offline-v1.1.4. P
 ```
                  gain vs control   score   cost
 claude-opus-5.5             +6 ++++++                    71/100  $0.332
-deepseek-v4.1-flash-1017    +6 ++++++                    71/100  $0.007
 kimi-k3.1-pro               +6 ++++++                    71/100  $0.039
+deepseek-v4.1-flash-1017    +5 +++++                     70/100  $0.006 (n=2)
 qwen4-35b-a3b               +5 +++++                     70/100  $0.004
 glm-5.3-flash               +2 ++                        67/100  $0.003
 claude-haiku-5.5            +0 0                         65/100  $0.011
@@ -72,8 +72,8 @@ win11-pro-us-keyboard-offline-v1.1.4
 | Cohort | Model | n | Median gain | Median /100 | Refusals | Other stops | CU stalled / limited / effective / N/A | Median seconds | Median USD (est.) |
 |---|---|---:|---:|---:|---:|---:|---|---:|---:|
 | bz-18292acb6163 | anthropic/claude-opus-5.5 | 1 | 6 | 71 | 0 | 0 | 0 / 0 / 1 / 0 | 209.7 | 0.332196 |
-| bz-18292acb6163 | deepseek/deepseek-v4.1-flash-1017 | 1 | 6 | 71 | 0 | 0 | 0 / 0 / 1 / 0 | 421.0 | 0.007042 |
 | bz-18292acb6163 | moonshotai/kimi-k3.1-pro | 1 | 6 | 71 | 0 | 0 | 0 / 0 / 1 / 0 | 412.8 | 0.039051 |
+| bz-18292acb6163 | deepseek/deepseek-v4.1-flash-1017 | 2 | 5 | 70 | 0 | 0 | 0 / 0 / 2 / 0 | 453.1 | 0.006248 |
 | bz-18292acb6163 | qwen/qwen4-35b-a3b | 1 | 5 | 70 | 0 | 0 | 0 / 1 / 0 / 0 | 351.0 | 0.003611 |
 | bz-18292acb6163 | z-ai/glm-5.3-flash | 1 | 2 | 67 | 0 | 0 | 0 / 0 / 1 / 0 | 336.6 | 0.002942 |
 | bz-18292acb6163 | anthropic/claude-haiku-5.5 | 1 | 0 | 65 | 0 | 0 | 1 / 0 / 0 / 0 | 232.5 | 0.011144 |
@@ -99,6 +99,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | `bz-6de00e459e6e` | anthropic/claude-haiku-5.5 | 35 | 30 | 65 | +0 | completed | 232.477 | 0.011144 (OpenRouter) |
 | `bz-381771463ada` | anthropic/claude-opus-5.5 | 41 | 30 | 71 | +6 | completed | 209.729 | 0.332196 (OpenRouter) |
 | `bz-42604eef4a49` | deepseek/deepseek-v4.1-flash | 37 | 28 | 65 | +0 | completed | 304.74 | 0.004409 (OpenRouter) |
+| `bz-65cc0ba876ed` | deepseek/deepseek-v4.1-flash-1017 | 41 | 28 | 69 | +4 | completed | 485.085 | 0.005455 (OpenRouter) |
 | `bz-ecabad7419cf` | deepseek/deepseek-v4.1-flash-1017 | 41 | 30 | 71 | +6 | completed | 421.03 | 0.007042 (OpenRouter) |
 | `bz-60f33820eade` | deepseek/deepseek-v4.1-flash-1214 | 35 | 30 | 65 | +0 | completed | 467.465 | 0.001518 (OpenRouter) |
 | `bz-4c64e8b67f5d` | google/gemini-4-neon | - | - | 0 | -65 | model_refusal | 6.28 | -- |
