@@ -50,6 +50,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | bz-18292acb6163 | minimax/minimax-m3.1-flash | 1 | -2 | 63 | 0 | 0 | 0 / 1 / 0 / 0 | 423.6 | 0.005883 |
 | bz-18292acb6163 | mistralai/mistral-5-flash | 1 | -2 | 63 | 0 | 0 | 1 / 0 / 0 / 0 | 257.8 | 0.008373 |
 | bz-18292acb6163 | openai/gpt-6-luna | 1 | -2 | 63 | 0 | 0 | 1 / 0 / 0 / 0 | 386.3 | 0.015528 |
+| bz-18292acb6163 | prism-ml/ternary-bonsai-2-9b | 1 | -2 | 63 | 0 | 0 | 1 / 0 / 0 / 0 | 391.5 | 0.006941 |
 | bz-18292acb6163 | tencent/hy4-flash | 1 | -2 | 63 | 0 | 0 | 0 / 1 / 0 / 0 | 483.3 | 0.005026 |
 | bz-18292acb6163 | tencent/hy4.1-flash | 1 | -2 | 63 | 0 | 0 | 0 / 1 / 0 / 0 | 488.5 | 0.005734 |
 | bz-18292acb6163 | google/gemini-4-neon | 1 | -65 | 0 | 1 | 0 | 0 / 0 / 0 / 1 | 6.3 | -- |
@@ -69,6 +70,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | `bz-12ce78fcfc31` | mistralai/mistral-5-flash | 35 | 28 | 63 | -2 | completed | 257.756 | 0.008373 (OpenRouter) |
 | `bz-876340560127` | moonshotai/kimi-k3.1-pro | 41 | 30 | 71 | +6 | completed | 412.834 | 0.039051 (OpenRouter) |
 | `bz-d72046aacc49` | openai/gpt-6-luna | 35 | 28 | 63 | -2 | completed | 386.349 | 0.015528 (OpenRouter) |
+| `bz-7ed44dd1bcce` | prism-ml/ternary-bonsai-2-9b | 35 | 28 | 63 | -2 | completed | 391.547 | 0.006941 (OpenRouter) |
 | `bz-e695385d4a6c` | qwen/qwen4-35b-a3b | 42 | 28 | 70 | +5 | completed | 351.045 | 0.003611 (OpenRouter) |
 | `bz-bd9d49090a29` | tencent/hy4-flash | 35 | 28 | 63 | -2 | completed | 483.333 | 0.005026 (OpenRouter) |
 | `bz-f06d6b340e14` | tencent/hy4.1-flash | 35 | 28 | 63 | -2 | completed | 488.511 | 0.005734 (OpenRouter) |
