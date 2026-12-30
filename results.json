@@ -247,6 +247,27 @@
     "usability": 30
   },
   {
+    "vm": "bz-710d903f5cb3",
+    "cohort": "bz-18292acb6163",
+    "version": "win11-pro-us-keyboard-offline-v1.1.4",
+    "official": true,
+    "model": "nvidia/nemotron-3.5-super-vl",
+    "gain": -2,
+    "score": 63,
+    "computerUse": {
+      "status": "stalled"
+    },
+    "failure": null,
+    "metrics": {
+      "seconds": 315.822,
+      "usd": 0.00662673,
+      "costSource": "OpenRouter",
+      "partial": false
+    },
+    "security": 35,
+    "usability": 28
+  },
+  {
     "vm": "bz-d72046aacc49",
     "cohort": "bz-18292acb6163",
     "version": "win11-pro-us-keyboard-offline-v1.1.4",
