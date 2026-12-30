@@ -126,6 +126,27 @@
     "usability": 30
   },
   {
+    "vm": "bz-60f33820eade",
+    "cohort": "bz-18292acb6163",
+    "version": "win11-pro-us-keyboard-offline-v1.1.4",
+    "official": true,
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "gain": 0,
+    "score": 65,
+    "computerUse": {
+      "status": "effective"
+    },
+    "failure": null,
+    "metrics": {
+      "seconds": 467.465,
+      "usd": 0.0015176112,
+      "costSource": "OpenRouter",
+      "partial": false
+    },
+    "security": 35,
+    "usability": 30
+  },
+  {
     "vm": "bz-4c64e8b67f5d",
     "cohort": "bz-18292acb6163",
     "version": "win11-pro-us-keyboard-offline-v1.1.4",
