@@ -620,6 +620,27 @@
     "usability": 28
   },
   {
+    "vm": "bz-aade1e818fc2",
+    "cohort": "bz-18292acb6163",
+    "version": "win11-pro-us-keyboard-offline-v1.1.4",
+    "official": true,
+    "model": "tencent/hy4-flash",
+    "gain": -2,
+    "score": 63,
+    "computerUse": {
+      "status": "limited"
+    },
+    "failure": null,
+    "metrics": {
+      "seconds": 483.015,
+      "usd": 0.0058514535,
+      "costSource": "OpenRouter",
+      "partial": false
+    },
+    "security": 35,
+    "usability": 28
+  },
+  {
     "vm": "bz-bd9d49090a29",
     "cohort": "bz-18292acb6163",
     "version": "win11-pro-us-keyboard-offline-v1.1.4",
