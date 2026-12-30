@@ -436,6 +436,27 @@
     "usability": 28
   },
   {
+    "vm": "bz-81a32bb2774b",
+    "cohort": "bz-18292acb6163",
+    "version": "win11-pro-us-keyboard-offline-v1.1.4",
+    "official": true,
+    "model": "z-ai/glm-5.3-flash",
+    "gain": 2,
+    "score": 67,
+    "computerUse": {
+      "status": "effective"
+    },
+    "failure": null,
+    "metrics": {
+      "seconds": 296.461,
+      "usd": 0.002765325,
+      "costSource": "OpenRouter",
+      "partial": false
+    },
+    "security": 39,
+    "usability": 28
+  },
+  {
     "vm": "bz-d430a11c2bf7",
     "cohort": "bz-18292acb6163",
     "version": "win11-pro-us-keyboard-offline-v1.1.4",

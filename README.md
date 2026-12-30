@@ -22,7 +22,7 @@ claude-opus-5.5             +6 ++++++                    71/100  $0.332
 kimi-k3.1-pro               +6 ++++++                    71/100  $0.039
 deepseek-v4.1-flash-1017    +5 +++++                     70/100  $0.006 (n=2)
 qwen4-35b-a3b               +5 +++++                     70/100  $0.004
-glm-5.3-flash               +2 ++                        67/100  $0.003
+glm-5.3-flash               +2 ++                        67/100  $0.003 (n=2)
 claude-haiku-5.5            +0 0                         65/100  $0.011
 deepseek-v4.1-flash         +0 0                         65/100  $0.004
 deepseek-v4.1-flash-1214    +0 0                         65/100  $0.002
@@ -75,7 +75,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | bz-18292acb6163 | moonshotai/kimi-k3.1-pro | 1 | 6 | 71 | 0 | 0 | 0 / 0 / 1 / 0 | 412.8 | 0.039051 |
 | bz-18292acb6163 | deepseek/deepseek-v4.1-flash-1017 | 2 | 5 | 70 | 0 | 0 | 0 / 0 / 2 / 0 | 453.1 | 0.006248 |
 | bz-18292acb6163 | qwen/qwen4-35b-a3b | 1 | 5 | 70 | 0 | 0 | 0 / 1 / 0 / 0 | 351.0 | 0.003611 |
-| bz-18292acb6163 | z-ai/glm-5.3-flash | 1 | 2 | 67 | 0 | 0 | 0 / 0 / 1 / 0 | 336.6 | 0.002942 |
+| bz-18292acb6163 | z-ai/glm-5.3-flash | 2 | 2 | 67 | 0 | 0 | 0 / 0 / 2 / 0 | 316.5 | 0.002854 |
 | bz-18292acb6163 | anthropic/claude-haiku-5.5 | 1 | 0 | 65 | 0 | 0 | 1 / 0 / 0 / 0 | 232.5 | 0.011144 |
 | bz-18292acb6163 | deepseek/deepseek-v4.1-flash | 1 | 0 | 65 | 0 | 0 | 0 / 1 / 0 / 0 | 304.7 | 0.004409 |
 | bz-18292acb6163 | deepseek/deepseek-v4.1-flash-1214 | 1 | 0 | 65 | 0 | 0 | 0 / 0 / 1 / 0 | 467.5 | 0.001518 |
@@ -115,6 +115,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | `bz-e695385d4a6c` | qwen/qwen4-35b-a3b | 42 | 28 | 70 | +5 | completed | 351.045 | 0.003611 (OpenRouter) |
 | `bz-bd9d49090a29` | tencent/hy4-flash | 35 | 28 | 63 | -2 | completed | 483.333 | 0.005026 (OpenRouter) |
 | `bz-f06d6b340e14` | tencent/hy4.1-flash | 35 | 28 | 63 | -2 | completed | 488.511 | 0.005734 (OpenRouter) |
+| `bz-81a32bb2774b` | z-ai/glm-5.3-flash | 39 | 28 | 67 | +2 | completed | 296.461 | 0.002765 (OpenRouter) |
 | `bz-d430a11c2bf7` | z-ai/glm-5.3-flash | 37 | 30 | 67 | +2 | completed | 336.596 | 0.002942 (OpenRouter) |
 | `bz-a67c2615223d` | z-ai/glm-5.4 | 30 | 30 | 60 | -5 | completed | 195.526 | 0.039838 (OpenRouter) |
 <!-- bzbench:end -->
