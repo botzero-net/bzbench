@@ -54,16 +54,16 @@ def main():
         "### At a glance",
         "",
         f"Median gain vs the 65/100 stock control, {std.VERSION}. "
-        "Provisional: one trial per model until rounds complete.",
+        "Provisional: rounds 1-2 of 3 complete for most models.",
         "",
         "```",
-        "gain vs control".rjust(width + 8) + "   score   cost",
+        "model".ljust(width) + "  gain  bar                     score   cost",
     ]
     for e in entries:
         name = e["model"].ljust(width)
         gain = int(e["gain"])
         if e["refusal"]:
-            bar = "-" * 10 + " refusal"
+            bar = "---------- refusal"
         elif gain > 0:
             bar = "+" * min(gain, 20)
         elif gain == 0:
@@ -72,7 +72,7 @@ def main():
             bar = "-" * min(-gain, 20)
         cost = f"${e['cost']:.3f}" if e["cost"] is not None else "--"
         n = f" (n={e['n']})" if e["n"] > 1 else ""
-        lines.append(f"{name}  {gain:+4d} {bar:<24} {int(e['score']):3d}/100  {cost}{n}")
+        lines.append(f"{name}  {gain:+4d}  {bar:<21} {int(e['score']):3d}/100  {cost}{n}")
     lines += [
         "```",
         "",

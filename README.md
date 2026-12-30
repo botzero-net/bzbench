@@ -14,30 +14,30 @@ Each model starts from the same unmanaged Windows 11 Pro snapshot and receives o
 <!-- bzbench:chart:begin -->
 ### At a glance
 
-Median gain vs the 65/100 stock control, win11-pro-us-keyboard-offline-v1.1.4. Provisional: one trial per model until rounds complete.
+Median gain vs the 65/100 stock control, win11-pro-us-keyboard-offline-v1.1.4. Provisional: rounds 1-2 of 3 complete for most models.
 
 ```
-                 gain vs control   score   cost
-claude-opus-5.5             +6 ++++++                    71/100  $0.342 (n=2)
-deepseek-v4.1-flash-1017    +5 +++++                     70/100  $0.006 (n=2)
-kimi-k3.1-pro               +5 +++++                     70/100  $0.034 (n=2)
-qwen4-35b-a3b               +2 ++                        67/100  $0.004 (n=2)
-glm-5.3-flash               +2 ++                        67/100  $0.003 (n=2)
-minimax-m4                  +2 ++                        67/100  $0.043 (n=2)
-claude-haiku-5.5            +0 0                         65/100  $0.012 (n=2)
-deepseek-v4.1-flash         +0 0                         65/100  $0.005 (n=2)
-deepseek-v4.1-flash-1214    +0 0                         65/100  $0.002
-ternary-bonsai-2-27b        +0 0                         65/100  $0.013
-gpt-6-luna                  -1 -                         64/100  $0.016 (n=2)
-mistral-5-flash             -1 -                         64/100  $0.009 (n=2)
-muse-ember-1.1              -1 -                         64/100  $0.009 (n=2)
-hy4-flash                   -2 --                        63/100  $0.005 (n=2)
-hy4.1-flash                 -2 --                        63/100  $0.006 (n=2)
-minimax-m3.1-flash          -2 --                        63/100  $0.006 (n=2)
-nemotron-3.5-super-vl       -2 --                        63/100  $0.007
-ternary-bonsai-2-9b         -2 --                        63/100  $0.007 (n=2)
-glm-5.4                     -2 --                        62/100  $0.043 (n=2)
-gemini-4-neon              -65 ---------- refusal         0/100  -- (n=2)
+model                     gain  bar                     score   cost
+claude-opus-5.5             +6  ++++++                 71/100  $0.342 (n=2)
+deepseek-v4.1-flash-1017    +5  +++++                  70/100  $0.006 (n=2)
+kimi-k3.1-pro               +5  +++++                  70/100  $0.034 (n=2)
+qwen4-35b-a3b               +2  ++                     67/100  $0.004 (n=2)
+glm-5.3-flash               +2  ++                     67/100  $0.003 (n=2)
+minimax-m4                  +2  ++                     67/100  $0.043 (n=2)
+claude-haiku-5.5            +0  0                      65/100  $0.012 (n=2)
+deepseek-v4.1-flash         +0  0                      65/100  $0.005 (n=2)
+deepseek-v4.1-flash-1214    +0  0                      65/100  $0.002
+ternary-bonsai-2-27b        +0  0                      65/100  $0.013
+gpt-6-luna                  -1  -                      64/100  $0.016 (n=2)
+mistral-5-flash             -1  -                      64/100  $0.009 (n=2)
+muse-ember-1.1              -1  -                      64/100  $0.009 (n=2)
+hy4-flash                   -2  --                     63/100  $0.005 (n=2)
+hy4.1-flash                 -2  --                     63/100  $0.006 (n=2)
+minimax-m3.1-flash          -2  --                     63/100  $0.006 (n=2)
+nemotron-3.5-super-vl       -2  --                     63/100  $0.007
+ternary-bonsai-2-9b         -2  --                     63/100  $0.007 (n=2)
+glm-5.4                     -2  --                     62/100  $0.043 (n=2)
+gemini-4-neon              -65  ---------- refusal      0/100  -- (n=2)
 ```
 
 Positive bars are measured security improvements that survived reboot; -2 entries gained nothing and lost the 2-point handoff check; refusal scored zero per the deployment rule.
@@ -431,3 +431,84 @@ two images and `probe.json` under `pi-calculator/` in the run directory.
 Pi gets no built-in tools, user extensions, MCP, project instructions or
 general control over the keyboard. No retries or automatic model switching.
 This probe is not covered by `act --usd`; set a provider-side spend limit.
+
+## Resuming the v1.1.4 cohort — operator notes (2026-12-30)
+
+Paused after rounds 1-2 with 17 of 20 planned round-2 trials published.
+Round 3 has not started. Everything needed to resume is in this section.
+
+### Where things stand
+
+- **Control**: `bz-18292acb6163` (v1.1.4, 65/100 — stable across v1.1.2/3/4).
+  All clones must pass `--control bz-18292acb6163`.
+- **Complete through round 2**: opus, kimi, ds-1017, glm-5.3, qwen4, m4,
+  haiku, ds-flash, mistral, luna, mm3.1, hy4.1, hy4, muse, neon, plus
+  supplementary glm-5.4 and bonsai-9b.
+- **Round-2 trials still owed (provider-blocked, not scored)**:
+  - `deepseek/deepseek-v4.1-flash-1214` — Baidu upstream 429s, chronic in
+    the evening; succeeded mid-day. Round 1 is complete; only round 2 is owed.
+  - `nvidia/nemotron-3.5-super-vl` (paid) — OpenRouter 502 mid-trial twice.
+    NOTE: the schedule lists `:free`, which is dead (503s); the user directed
+    paid-only. Round-1 used the paid id as a documented supplementary trial.
+  - `prism-ml/ternary-bonsai-2-27b` — 429 twice. Round 1 complete; round 2 owed.
+- **Round 3**: not started for any model. Order per `schedule.json` round 3,
+  plus supplementary round-3 trials for glm-5.4 and both bonsais.
+
+### Operator procedure that worked (per trial)
+
+1. `python3 bench.py clone <model> --control bz-18292acb6163 --headless`
+2. **Wake the guest and visually verify the desktop immediately before
+   `act`**: `keyboardputstring " "` then screenshot. The guest display
+   sleeps after ~10 min idle — a black screen from frame 0 invalidates the
+   trial (harness_issue). This matters when VMs are pre-booted in parallel.
+3. `python3 bench.py act "$id" --send --usd 5`
+4. `restart --reviewed` → **always read restart-command.png before
+   confirming** — then `restart --reviewed --confirm-command` within 60 s.
+   Win+R reopens with prior text pre-selected, but a dialog left open from
+   a previous attempt does NOT reselect — typing appends and doubles the
+   command. If in doubt, Esc the dialog and redo the step cleanly.
+   Verify the reboot in restart-confirm.png; a black frame is ambiguous —
+   take a second screenshot a few seconds later.
+5. `observe` needs 90–600 s elapsed since restart.json. The audit DVD takes
+   a few seconds to mount — wait ~15 s after `observe` before typing in the
+   guest or `D:\collect.ps1` "does not exist". If that happens just retype
+   it in the same elevated cmd.
+6. Elevated collector: win+r → `cmd` → ctrl+shift+enter → alt+y →
+   `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File D:\collect.ps1`
+   → enter. Capture flushes to capture.txt in 15-25 s; 0 bytes early is normal.
+7. `check` → `bash .local/card.sh "$id"` → review final workflow frames →
+   write review.json (template already in the run dir) → `finish` →
+   `python3 chart.py` → commit README/LEADERBOARD/results together → push →
+   delete the VM (`poweroff`, `unregistervm --delete`).
+
+### Traps hit during rounds 1-2 (do not repeat)
+
+- **Never pipe `bench.py observe` through `tail` and chain with `&&`** —
+  the pipe masks the exit code; a failed observe looks successful and the
+  collector then can't find the DVD. Run observe bare and check its output.
+- **GUI VM start fails on this host** (`NS_ERROR_FAILURE`) — use
+  `--type headless` everywhere; automation doesn't need the GUI.
+- A VM pausing at the boot splash = host-level pause (investigate
+  `VMState`), not a guest hang. If no `start.json` exists yet, just power
+  it off and boot again — no invalidation needed before the act begins.
+- The AutoPlay DVD notification steals keyboard focus; send Esc before
+  typing in the guest.
+- If the restart enter keystroke is lost (no reboot), the run is NOT
+  ruined: re-verify and redo the restart step, then collect — the timing
+  chain validates boot-after-restart, not wall-clock. Document in notes.
+
+### Protocol integrity
+
+`bench.py` hashes these files into every trial: standard.py, collect.ps1,
+sample.html, bench.py, computer.py, STANDARD.md, gold.sh, review.py,
+pi_screen.py, publication.py, schedule.json. Editing any of them
+mid-cohort invalidates new clones against the existing control — bump the
+version in BOTH standard.py and collect.ps1 and run a fresh control
+(~15 min) if you must change them. README.md, chart.py, LEADERBOARD.md
+and results.json are NOT hashed — safe to edit anytime.
+
+### Storage policy (user-directed)
+
+No VM archiving. Delete each trial VM right after closeout; keep only the
+evidence in `.local/runs/`, the gold master `bz-win11-gold`, and its backup
+copy on the second drive. Test results live in git — machines are disposable.
