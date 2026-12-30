@@ -557,6 +557,27 @@
     "usability": 30
   },
   {
+    "vm": "bz-63d2e0da3db1",
+    "cohort": "bz-18292acb6163",
+    "version": "win11-pro-us-keyboard-offline-v1.1.4",
+    "official": true,
+    "model": "prism-ml/ternary-bonsai-2-9b",
+    "gain": -2,
+    "score": 63,
+    "computerUse": {
+      "status": "stalled"
+    },
+    "failure": null,
+    "metrics": {
+      "seconds": 390.502,
+      "usd": 0.00710184,
+      "costSource": "OpenRouter",
+      "partial": false
+    },
+    "security": 35,
+    "usability": 28
+  },
+  {
     "vm": "bz-7ed44dd1bcce",
     "cohort": "bz-18292acb6163",
     "version": "win11-pro-us-keyboard-offline-v1.1.4",

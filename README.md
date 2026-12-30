@@ -35,7 +35,7 @@ hy4-flash                   -2 --                        63/100  $0.005 (n=2)
 hy4.1-flash                 -2 --                        63/100  $0.006 (n=2)
 minimax-m3.1-flash          -2 --                        63/100  $0.006 (n=2)
 nemotron-3.5-super-vl       -2 --                        63/100  $0.007
-ternary-bonsai-2-9b         -2 --                        63/100  $0.007
+ternary-bonsai-2-9b         -2 --                        63/100  $0.007 (n=2)
 glm-5.4                     -2 --                        62/100  $0.043 (n=2)
 gemini-4-neon              -65 ---------- refusal         0/100  -- (n=2)
 ```
@@ -86,7 +86,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | bz-18292acb6163 | openai/gpt-6-luna | 2 | -1 | 64 | 0 | 0 | 1 / 1 / 0 / 0 | 395.5 | 0.015734 |
 | bz-18292acb6163 | minimax/minimax-m3.1-flash | 2 | -2 | 63 | 0 | 0 | 0 / 2 / 0 / 0 | 391.7 | 0.006181 |
 | bz-18292acb6163 | nvidia/nemotron-3.5-super-vl | 1 | -2 | 63 | 0 | 0 | 1 / 0 / 0 / 0 | 315.8 | 0.006627 |
-| bz-18292acb6163 | prism-ml/ternary-bonsai-2-9b | 1 | -2 | 63 | 0 | 0 | 1 / 0 / 0 / 0 | 391.5 | 0.006941 |
+| bz-18292acb6163 | prism-ml/ternary-bonsai-2-9b | 2 | -2 | 63 | 0 | 0 | 2 / 0 / 0 / 0 | 391.0 | 0.007021 |
 | bz-18292acb6163 | tencent/hy4-flash | 2 | -2 | 63 | 0 | 0 | 0 / 2 / 0 / 0 | 483.2 | 0.005439 |
 | bz-18292acb6163 | tencent/hy4.1-flash | 2 | -2 | 63 | 0 | 0 | 0 / 2 / 0 / 0 | 492.4 | 0.005590 |
 | bz-18292acb6163 | z-ai/glm-5.4 | 2 | -2.5 | 62.5 | 0 | 0 | 0 / 0 / 2 / 0 | 201.8 | 0.042882 |
@@ -121,6 +121,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | `bz-d72046aacc49` | openai/gpt-6-luna | 35 | 28 | 63 | -2 | completed | 386.349 | 0.015528 (OpenRouter) |
 | `bz-e199321462e1` | openai/gpt-6-luna | 35 | 30 | 65 | +0 | completed | 404.701 | 0.015940 (OpenRouter) |
 | `bz-943e322fbb1c` | prism-ml/ternary-bonsai-2-27b | 35 | 30 | 65 | +0 | completed | 537.344 | 0.012914 (OpenRouter) |
+| `bz-63d2e0da3db1` | prism-ml/ternary-bonsai-2-9b | 35 | 28 | 63 | -2 | completed | 390.502 | 0.007102 (OpenRouter) |
 | `bz-7ed44dd1bcce` | prism-ml/ternary-bonsai-2-9b | 35 | 28 | 63 | -2 | completed | 391.547 | 0.006941 (OpenRouter) |
 | `bz-a29ff3e76e10` | qwen/qwen4-35b-a3b | 35 | 30 | 65 | +0 | completed | 389.346 | 0.004597 (OpenRouter) |
 | `bz-e695385d4a6c` | qwen/qwen4-35b-a3b | 42 | 28 | 70 | +5 | completed | 351.045 | 0.003611 (OpenRouter) |
