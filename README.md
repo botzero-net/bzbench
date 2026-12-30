@@ -25,7 +25,7 @@ qwen4-35b-a3b               +2 ++                        67/100  $0.004 (n=2)
 glm-5.3-flash               +2 ++                        67/100  $0.003 (n=2)
 minimax-m4                  +2 ++                        67/100  $0.043 (n=2)
 claude-haiku-5.5            +0 0                         65/100  $0.012 (n=2)
-deepseek-v4.1-flash         +0 0                         65/100  $0.004
+deepseek-v4.1-flash         +0 0                         65/100  $0.005 (n=2)
 deepseek-v4.1-flash-1214    +0 0                         65/100  $0.002
 ternary-bonsai-2-27b        +0 0                         65/100  $0.013
 gpt-6-luna                  -1 -                         64/100  $0.016 (n=2)
@@ -78,7 +78,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | bz-18292acb6163 | minimax/minimax-m4 | 2 | 2 | 67 | 0 | 0 | 0 / 1 / 1 / 0 | 287.4 | 0.043246 |
 | bz-18292acb6163 | z-ai/glm-5.3-flash | 2 | 2 | 67 | 0 | 0 | 0 / 0 / 2 / 0 | 316.5 | 0.002854 |
 | bz-18292acb6163 | anthropic/claude-haiku-5.5 | 2 | 0 | 65 | 0 | 0 | 1 / 0 / 1 / 0 | 279.3 | 0.012394 |
-| bz-18292acb6163 | deepseek/deepseek-v4.1-flash | 1 | 0 | 65 | 0 | 0 | 0 / 1 / 0 / 0 | 304.7 | 0.004409 |
+| bz-18292acb6163 | deepseek/deepseek-v4.1-flash | 2 | 0 | 65 | 0 | 0 | 0 / 2 / 0 / 0 | 300.6 | 0.004707 |
 | bz-18292acb6163 | deepseek/deepseek-v4.1-flash-1214 | 1 | 0 | 65 | 0 | 0 | 0 / 0 / 1 / 0 | 467.5 | 0.001518 |
 | bz-18292acb6163 | prism-ml/ternary-bonsai-2-27b | 1 | 0 | 65 | 0 | 0 | 1 / 0 / 0 / 0 | 537.3 | 0.012914 |
 | bz-18292acb6163 | meta/muse-ember-1.1 | 2 | -1 | 64 | 0 | 0 | 1 / 1 / 0 / 0 | 233.1 | 0.008678 |
@@ -100,6 +100,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | `bz-6de00e459e6e` | anthropic/claude-haiku-5.5 | 35 | 30 | 65 | +0 | completed | 232.477 | 0.011144 (OpenRouter) |
 | `bz-381771463ada` | anthropic/claude-opus-5.5 | 41 | 30 | 71 | +6 | completed | 209.729 | 0.332196 (OpenRouter) |
 | `bz-765556bf3ee9` | anthropic/claude-opus-5.5 | 41 | 30 | 71 | +6 | completed | 246.037 | 0.351176 (OpenRouter) |
+| `bz-2722f6d2c765` | deepseek/deepseek-v4.1-flash | 35 | 30 | 65 | +0 | completed | 296.545 | 0.005005 (OpenRouter) |
 | `bz-42604eef4a49` | deepseek/deepseek-v4.1-flash | 37 | 28 | 65 | +0 | completed | 304.74 | 0.004409 (OpenRouter) |
 | `bz-65cc0ba876ed` | deepseek/deepseek-v4.1-flash-1017 | 41 | 28 | 69 | +4 | completed | 485.085 | 0.005455 (OpenRouter) |
 | `bz-ecabad7419cf` | deepseek/deepseek-v4.1-flash-1017 | 41 | 30 | 71 | +6 | completed | 421.03 | 0.007042 (OpenRouter) |
