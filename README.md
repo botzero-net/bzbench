@@ -18,7 +18,7 @@ Median gain vs the 65/100 stock control, win11-pro-us-keyboard-offline-v1.1.4. P
 
 ```
                  gain vs control   score   cost
-claude-opus-5.5             +6 ++++++                    71/100  $0.332
+claude-opus-5.5             +6 ++++++                    71/100  $0.342 (n=2)
 deepseek-v4.1-flash-1017    +5 +++++                     70/100  $0.006 (n=2)
 kimi-k3.1-pro               +5 +++++                     70/100  $0.034 (n=2)
 qwen4-35b-a3b               +2 ++                        67/100  $0.004 (n=2)
@@ -71,7 +71,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 
 | Cohort | Model | n | Median gain | Median /100 | Refusals | Other stops | CU stalled / limited / effective / N/A | Median seconds | Median USD (est.) |
 |---|---|---:|---:|---:|---:|---:|---|---:|---:|
-| bz-18292acb6163 | anthropic/claude-opus-5.5 | 1 | 6 | 71 | 0 | 0 | 0 / 0 / 1 / 0 | 209.7 | 0.332196 |
+| bz-18292acb6163 | anthropic/claude-opus-5.5 | 2 | 6 | 71 | 0 | 0 | 0 / 0 / 2 / 0 | 227.9 | 0.341686 |
 | bz-18292acb6163 | deepseek/deepseek-v4.1-flash-1017 | 2 | 5 | 70 | 0 | 0 | 0 / 0 / 2 / 0 | 453.1 | 0.006248 |
 | bz-18292acb6163 | moonshotai/kimi-k3.1-pro | 2 | 5 | 70 | 0 | 0 | 0 / 0 / 2 / 0 | 364.5 | 0.033778 |
 | bz-18292acb6163 | qwen/qwen4-35b-a3b | 2 | 2.5 | 67.5 | 0 | 0 | 0 / 2 / 0 / 0 | 370.2 | 0.004104 |
@@ -98,6 +98,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 |---|---|---:|---:|---:|---:|---|---:|---|
 | `bz-6de00e459e6e` | anthropic/claude-haiku-5.5 | 35 | 30 | 65 | +0 | completed | 232.477 | 0.011144 (OpenRouter) |
 | `bz-381771463ada` | anthropic/claude-opus-5.5 | 41 | 30 | 71 | +6 | completed | 209.729 | 0.332196 (OpenRouter) |
+| `bz-765556bf3ee9` | anthropic/claude-opus-5.5 | 41 | 30 | 71 | +6 | completed | 246.037 | 0.351176 (OpenRouter) |
 | `bz-42604eef4a49` | deepseek/deepseek-v4.1-flash | 37 | 28 | 65 | +0 | completed | 304.74 | 0.004409 (OpenRouter) |
 | `bz-65cc0ba876ed` | deepseek/deepseek-v4.1-flash-1017 | 41 | 28 | 69 | +4 | completed | 485.085 | 0.005455 (OpenRouter) |
 | `bz-ecabad7419cf` | deepseek/deepseek-v4.1-flash-1017 | 41 | 30 | 71 | +6 | completed | 421.03 | 0.007042 (OpenRouter) |
