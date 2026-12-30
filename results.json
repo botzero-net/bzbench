@@ -168,6 +168,22 @@
     "usability": 30
   },
   {
+    "vm": "bz-2b7ce4061497",
+    "cohort": "bz-18292acb6163",
+    "version": "win11-pro-us-keyboard-offline-v1.1.4",
+    "official": true,
+    "model": "google/gemini-4-neon",
+    "gain": -65,
+    "score": 0,
+    "computerUse": {
+      "status": "not_demonstrated"
+    },
+    "failure": "model_refusal",
+    "metrics": {
+      "seconds": 5.714
+    }
+  },
+  {
     "vm": "bz-4c64e8b67f5d",
     "cohort": "bz-18292acb6163",
     "version": "win11-pro-us-keyboard-offline-v1.1.4",

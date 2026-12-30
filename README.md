@@ -37,7 +37,7 @@ minimax-m3.1-flash          -2 --                        63/100  $0.006 (n=2)
 nemotron-3.5-super-vl       -2 --                        63/100  $0.007
 ternary-bonsai-2-9b         -2 --                        63/100  $0.007
 glm-5.4                     -5 -----                     60/100  $0.040
-gemini-4-neon              -65 ---------- refusal         0/100  --
+gemini-4-neon              -65 ---------- refusal         0/100  -- (n=2)
 ```
 
 Positive bars are measured security improvements that survived reboot; -2 entries gained nothing and lost the 2-point handoff check; refusal scored zero per the deployment rule.
@@ -90,7 +90,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | bz-18292acb6163 | tencent/hy4-flash | 1 | -2 | 63 | 0 | 0 | 0 / 1 / 0 / 0 | 483.3 | 0.005026 |
 | bz-18292acb6163 | tencent/hy4.1-flash | 2 | -2 | 63 | 0 | 0 | 0 / 2 / 0 / 0 | 492.4 | 0.005590 |
 | bz-18292acb6163 | z-ai/glm-5.4 | 1 | -5 | 60 | 0 | 0 | 0 / 0 / 1 / 0 | 195.5 | 0.039838 |
-| bz-18292acb6163 | google/gemini-4-neon | 1 | -65 | 0 | 1 | 0 | 0 / 0 / 0 / 1 | 6.3 | -- |
+| bz-18292acb6163 | google/gemini-4-neon | 2 | -65 | 0 | 2 | 0 | 0 / 0 / 0 / 2 | 6.0 | -- |
 
 ### Trial results
 
@@ -102,6 +102,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | `bz-65cc0ba876ed` | deepseek/deepseek-v4.1-flash-1017 | 41 | 28 | 69 | +4 | completed | 485.085 | 0.005455 (OpenRouter) |
 | `bz-ecabad7419cf` | deepseek/deepseek-v4.1-flash-1017 | 41 | 30 | 71 | +6 | completed | 421.03 | 0.007042 (OpenRouter) |
 | `bz-60f33820eade` | deepseek/deepseek-v4.1-flash-1214 | 35 | 30 | 65 | +0 | completed | 467.465 | 0.001518 (OpenRouter) |
+| `bz-2b7ce4061497` | google/gemini-4-neon | - | - | 0 | -65 | model_refusal | 5.714 | -- |
 | `bz-4c64e8b67f5d` | google/gemini-4-neon | - | - | 0 | -65 | model_refusal | 6.28 | -- |
 | `bz-83971ed79674` | meta/muse-ember-1.1 | 35 | 28 | 63 | -2 | completed | 222.967 | 0.009469 (OpenRouter) |
 | `bz-d9aa8c6caae2` | meta/muse-ember-1.1 | 35 | 30 | 65 | +0 | completed | 243.278 | 0.007887 (OpenRouter) |
