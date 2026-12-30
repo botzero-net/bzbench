@@ -13,6 +13,7 @@ win11-pro-us-keyboard-offline-v1.1.4
 | bz-18292acb6163 | deepseek/deepseek-v4.1-flash | 1 | 0 | 65 | 0 | 0 | 0 / 1 / 0 / 0 | 304.7 | 0.004409 |
 | bz-18292acb6163 | meta/muse-ember-1.1 | 1 | 0 | 65 | 0 | 0 | 1 / 0 / 0 / 0 | 243.3 | 0.007887 |
 | bz-18292acb6163 | minimax/minimax-m4 | 1 | 0 | 65 | 0 | 0 | 0 / 1 / 0 / 0 | 246.3 | 0.042238 |
+| bz-18292acb6163 | prism-ml/ternary-bonsai-2-27b | 1 | 0 | 65 | 0 | 0 | 1 / 0 / 0 / 0 | 537.3 | 0.012914 |
 | bz-18292acb6163 | minimax/minimax-m3.1-flash | 1 | -2 | 63 | 0 | 0 | 0 / 1 / 0 / 0 | 423.6 | 0.005883 |
 | bz-18292acb6163 | mistralai/mistral-5-flash | 1 | -2 | 63 | 0 | 0 | 1 / 0 / 0 / 0 | 257.8 | 0.008373 |
 | bz-18292acb6163 | openai/gpt-6-luna | 1 | -2 | 63 | 0 | 0 | 1 / 0 / 0 / 0 | 386.3 | 0.015528 |
